@@ -116,20 +116,27 @@ export function Pulse({ children, style, min = 0.7 }: { children?: React.ReactNo
 }
 
 /** Frosted placeholder cards shown for a beat while a new tab mounts (glass-dashboard reference). */
-export function Skeleton({ visible }: { visible: boolean }) {
+/**
+ * Placeholder cards that fade out over the incoming screen. `trigger` changes on every tab switch; each change
+ * restarts the fade and the overlay always unmounts at the end (a stopped fade used to leave it on screen,
+ * half transparent, over the new screen's cards).
+ */
+export function Skeleton({ trigger }: { trigger: number }) {
   const t = useTheme();
   const v = useRef(new Animated.Value(0)).current;
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    if (reduceMotion) return;
-    if (visible) {
-      setMounted(true);
-      v.setValue(1);
-      const a = Animated.timing(v, { toValue: 0, duration: 380, delay: 140, easing: EASE_OUT, useNativeDriver: true });
-      a.start(({ finished }) => finished && setMounted(false));
-      return () => a.stop();
-    }
-  }, [visible, v]);
+    if (!trigger || reduceMotion) return;
+    setMounted(true);
+    v.setValue(1);
+    const a = Animated.timing(v, { toValue: 0, duration: 380, delay: 140, easing: EASE_OUT, useNativeDriver: true });
+    a.start(({ finished }) => finished && setMounted(false));
+    const failSafe = setTimeout(() => setMounted(false), 900);
+    return () => {
+      a.stop();
+      clearTimeout(failSafe);
+    };
+  }, [trigger, v]);
   if (!mounted) return null;
   const block = (h: number, key: number) => (
     <View key={key} style={{ height: h, borderRadius: 16, backgroundColor: t.skeleton, borderWidth: 1, borderColor: t.border, marginBottom: 12 }} />

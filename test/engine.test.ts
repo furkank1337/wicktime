@@ -123,13 +123,35 @@ test('DST notices for spring 2027 mention the 3-week London–NY gap', () => {
 
 const ev = (id: string, t: string, name: string, impact: CalendarEvent['impact'] = 'high', ccy = 'USD'): CalendarEvent => ({ id, t: U(t), name, impact, ccy });
 
-test('conflict: CPI 08:30 NY inside NY AM killzone', () => {
+test('killzones: TFO windows in New York time (EST and EDT)', () => {
+  const at = (id: string, from: string, to: string) => windowInstances(KILLZONES.filter((k) => k.id === id), U(from), U(to)).map((w) => `${iso(w.start)}/${iso(w.end)}`);
+  assert.deepEqual(at('kz_nyam', '2027-01-13T00:00:00Z', '2027-01-14T00:00:00Z'), ['2027-01-13T14:30Z/2027-01-13T16:00Z']);
+  assert.deepEqual(at('kz_nylunch', '2027-01-13T00:00:00Z', '2027-01-14T00:00:00Z'), ['2027-01-13T17:00Z/2027-01-13T18:00Z']);
+  assert.deepEqual(at('kz_nypm', '2027-01-13T00:00:00Z', '2027-01-14T00:00:00Z'), ['2027-01-13T18:30Z/2027-01-13T21:00Z']);
+  assert.deepEqual(at('kz_london', '2027-01-13T00:00:00Z', '2027-01-14T00:00:00Z'), ['2027-01-13T07:00Z/2027-01-13T10:00Z']);
+  // summer (EDT): NY AM 09:30 = 13:30 UTC
+  assert.deepEqual(at('kz_nyam', '2027-07-14T00:00:00Z', '2027-07-15T00:00:00Z'), ['2027-07-14T13:30Z/2027-07-14T15:00Z']);
+  assert.ok(!KILLZONES.some((k) => k.id === 'kz_lclose'));
+});
+
+test('conflict: news inside NY AM killzone (09:30–11:00 NY), CPI 08:30 is before it', () => {
   const kz = windowInstances(KILLZONES.filter((k) => k.id === 'kz_nyam'), U('2027-01-13T00:00:00Z'), U('2027-01-14T00:00:00Z'));
-  const c = findConflicts(kz, [ev('cpi-2027-01-13', '2027-01-13T13:30:00Z', 'CPI')], 'device', true, 'tr');
+  assert.equal(findConflicts(kz, [ev('cpi-2027-01-13', '2027-01-13T13:30:00Z', 'CPI')], 'device').length, 0);
+  const c = findConflicts(kz, [ev('cpi-2027-01-13', '2027-01-13T15:00:00Z', 'CPI')], 'device', true, 'tr');
   assert.equal(c.length, 1);
-  assert.equal(c[0].text, 'NY AM KZ içinde USD TÜFE (CPI) (16:30)');
-  const en = findConflicts(kz, [ev('cpi-2027-01-13', '2027-01-13T13:30:00Z', 'CPI')], 'device');
-  assert.equal(en[0].text, 'USD CPI inside NY AM KZ (16:30)');
+  assert.equal(c[0].text, 'NY AM KZ içinde USD TÜFE (CPI) (18:00)');
+  const en = findConflicts(kz, [ev('cpi-2027-01-13', '2027-01-13T15:00:00Z', 'CPI')], 'device');
+  assert.equal(en[0].text, 'USD CPI inside NY AM KZ (18:00)');
+});
+
+test('settings: killzone set migrates to the TFO windows', () => {
+  const old = normalizeSettings({ killzonesOn: ['kz_asia', 'kz_london', 'kz_nyam', 'kz_lclose', 'kz_nypm'], alarms: { killzoneTargets: ['kz_lclose', 'kz_nyam'] } });
+  assert.deepEqual(old.killzonesOn, ['kz_asia', 'kz_london', 'kz_nyam', 'kz_nypm', 'kz_nylunch']);
+  assert.deepEqual(old.alarms.killzoneTargets, ['kz_nyam']);
+  assert.equal(old.kzRev, 2);
+  // a user who later switches NY Lunch off keeps it off
+  assert.ok(!normalizeSettings({ ...old, killzonesOn: ['kz_nyam'] }).killzonesOn.includes('kz_nylunch'));
+  assert.ok(normalizeSettings({}).killzonesOn.includes('kz_nylunch'));
 });
 
 const caps = { platform: 'android' as const, alarmKit: false, maxNotifications: 1000, maxAlarms: 1000 };
@@ -142,9 +164,10 @@ test('plan: offsets, ids, quiet hours, conflicts in body, brief', () => {
   // London opens 08:00 UTC = 11:00 TR → alarms 10:45, 10:55
   assert.ok(ids.includes(`session:london@${U('2027-01-13T08:00:00Z')}:15`));
   assert.ok(ids.includes(`session:london@${U('2027-01-13T08:00:00Z')}:5`));
-  // NY AM KZ 07:00 EST = 12:00 UTC, -5 → body warns about CPI
-  const kz = plan.find((p) => p.id === `killzone:kz_nyam@${U('2027-01-13T12:00:00Z')}:5`)!;
-  assert.match(kz.body, /USD TÜFE \(CPI\) 16:30/);
+  // NY AM KZ 09:30 EST = 14:30 UTC, -5; CPI 08:30 NY is before it, so no warning in the body
+  const kz = plan.find((p) => p.id === `killzone:kz_nyam@${U('2027-01-13T14:30:00Z')}:5`)!;
+  assert.ok(kz);
+  assert.doesNotMatch(kz.body, /CPI/);
   // CPI -15/-5/-1
   for (const o of [15, 5, 1]) assert.ok(ids.includes(`news:cpi:${o}`));
   // London Open KZ 02:00 NY = 07:00 UTC = 10:00 TR → fine; Asia KZ alarm not targeted by default
@@ -158,15 +181,15 @@ test('plan: offsets, ids, quiet hours, conflicts in body, brief', () => {
   assert.equal(iso(brief.at), '2027-01-14T05:00Z');
   assert.equal(plan[plan.length - 1].id, 'stale');
   // Android live countdown 15 min before NY AM KZ
-  assert.ok(plan.some((p) => p.kind === 'live' && p.at === U('2027-01-13T11:45:00Z')));
+  assert.ok(plan.some((p) => p.kind === 'live' && p.at === U('2027-01-13T14:15:00Z')));
 });
 
 test('plan: same-minute alarms merge into one ring', () => {
-  const s = normalizeSettings({ ...DEFAULT_SETTINGS, language: 'tr', alarms: { ...DEFAULT_SETTINGS.alarms, killzoneTargets: ['kz_lclose', 'sb_am'], killzoneOffsets: [5] }, killzonesOn: ['kz_lclose', 'sb_am'] });
+  const s = normalizeSettings({ ...DEFAULT_SETTINGS, language: 'tr', alarms: { ...DEFAULT_SETTINGS.alarms, sessionTargets: ['london'], sessionOffsets: [5], killzoneTargets: ['sb_london'], killzoneOffsets: [5], news: 'off' }, killzonesOn: ['sb_london'] });
   const plan = buildPlan({ now, settings: s, events: [], caps, horizonMs: 86_400_000 });
-  const merged = plan.find((p) => p.id.includes('kz_lclose') && p.id.includes('sb_am'));
-  assert.ok(merged, 'London Close KZ and AM Silver Bullet both start 10:00 NY');
-  assert.match(merged!.title, /London Close KZ 5 dk sonra • AM Silver Bullet 5 dk sonra|AM Silver Bullet 5 dk sonra • London Close KZ 5 dk sonra/);
+  const merged = plan.find((p) => p.id.includes('session:london') && p.id.includes('sb_london'));
+  assert.ok(merged, 'London open (08:00 GMT) and London Silver Bullet (03:00 NY) start together in winter');
+  assert.match(merged!.title, /London 5 dk sonra • London Silver Bullet 5 dk sonra|London Silver Bullet 5 dk sonra • London 5 dk sonra/);
 });
 
 test('plan: mute today drops everything before mutedUntil', () => {

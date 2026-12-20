@@ -1,6 +1,6 @@
 {
   "name": "wicktime",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "license": "MPL-2.0",
   "main": "index.ts",
   "dependencies": {
@@ -9,6 +9,7 @@
     "expo-background-task": "~58.0.15",
     "expo-build-properties": "~58.0.12",
     "expo-document-picker": "~58.0.5",
+    "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.6",
     "expo-system-ui": "~58.0.7",
     "expo-task-manager": "~58.0.16",

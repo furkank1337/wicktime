@@ -35,7 +35,11 @@ export type Settings = {
   /** Opt-in: download calendar updates from the internet. Off = fully offline (built-in calendar only). */
   calendarSync: boolean;
   onboarded: boolean;
+  /** Killzone set revision: 2 = TFO windows (NY AM 09:30–11:00, NY Lunch added, London Close removed). */
+  kzRev: number;
 };
+
+export const KZ_REV = 2;
 
 export const OFFSET_CHOICES = [60, 30, 15, 5, 1, 0];
 
@@ -66,6 +70,7 @@ export const DEFAULT_SETTINGS: Settings = {
   mutedUntil: 0,
   calendarSync: false,
   onboarded: false,
+  kzRev: KZ_REV,
 };
 
 /** Merge persisted (possibly older / partial) settings over defaults, dropping unknown ids. */
@@ -83,6 +88,9 @@ export function normalizeSettings(raw: unknown): Settings {
   const sIds = new Set(SESSIONS.map((x) => x.id));
   const kIds = new Set(KILLZONES.map((x) => x.id));
   s.sessionsOn = s.sessionsOn.filter((id) => sIds.has(id));
+  // Older builds: the new NY Lunch window starts on, like it does for a fresh install.
+  if ((typeof r.kzRev === 'number' ? r.kzRev : 1) < 2 && Array.isArray(r.killzonesOn) && !s.killzonesOn.includes('kz_nylunch')) s.killzonesOn = [...s.killzonesOn, 'kz_nylunch'];
+  s.kzRev = KZ_REV;
   s.killzonesOn = s.killzonesOn.filter((id) => kIds.has(id));
   s.alarms.sessionTargets = s.alarms.sessionTargets.filter((id) => sIds.has(id));
   s.alarms.killzoneTargets = s.alarms.killzoneTargets.filter((id) => kIds.has(id));

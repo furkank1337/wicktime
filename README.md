@@ -42,7 +42,7 @@
 
 **Sessions and killzones**
 - 24-hour session bar for **Sydney, Tokyo, London and New York**. Each session follows its own city's clock, so daylight-saving changes in the US, UK and Australia move it automatically.
-- **ICT killzones** (New York time): Asia 20:00–00:00, London Open 02:00–05:00, NY AM 07:00–10:00, London Close 10:00–12:00, NY PM 13:30–16:00, plus the London, AM and PM **Silver Bullet** windows.
+- **ICT killzones** (New York time, same windows as the *ICT Killzones & Pivots [TFO]* TradingView indicator): Asia 20:00–00:00, London 02:00–05:00, NY AM 09:30–11:00, NY Lunch 12:00–13:00, NY PM 13:30–16:00, plus the London, AM and PM **Silver Bullet** windows.
 - The active session and killzone are highlighted with a live "now" line, progress bars, countdowns and the current overlap (e.g. London + New York).
 - The forex week is respected: closed from Friday 17:00 to Sunday 17:00 New York time, with a weekly-open countdown.
 - Display times in device time, New York or UTC; 12 or 24-hour clock.
@@ -276,7 +276,7 @@ Wicktime is licensed under the **Mozilla Public License 2.0**, see [`LICENSE`](L
 
 **Seanslar ve killzone'lar**
 - **Sydney, Tokyo, Londra ve New York** için 24 saatlik seans barı. Her seans kendi şehrinin saatine bağlı; ABD, İngiltere ve Avustralya'daki yaz/kış saati geçişlerinde kendiliğinden kayar.
-- **ICT killzone'ları** (New York saati): Asia 20:00–00:00, London Open 02:00–05:00, NY AM 07:00–10:00, London Close 10:00–12:00, NY PM 13:30–16:00 ve London, AM, PM **Silver Bullet** pencereleri.
+- **ICT killzone'ları** (New York saati, TradingView'deki *ICT Killzones & Pivots [TFO]* indikatörüyle aynı aralıklar): Asia 20:00–00:00, London 02:00–05:00, NY AM 09:30–11:00, NY Lunch 12:00–13:00, NY PM 13:30–16:00 ve London, AM, PM **Silver Bullet** pencereleri.
 - Aktif seans ve killzone, canlı "şimdi" çizgisi, ilerleme çubukları, geri sayım ve o anki çakışmayla (ör. Londra + New York) gösterilir.
 - Forex haftasına uyar: Cuma 17:00'dan Pazar 17:00'a (New York) kapalı, haftalık açılışa geri sayım.
 - Saatler cihaz saatiyle, New York ya da UTC olarak gösterilebilir; 12 veya 24 saat.

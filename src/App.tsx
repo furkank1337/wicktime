@@ -128,7 +128,7 @@ function Shell() {
   const T = useT();
   const [tab, setTab] = useState<Tab>('today');
   const [intro, setIntro] = useState(true);
-  const [skeleton, setSkeleton] = useState(false);
+  const [skeleton, setSkeleton] = useState(0);
   const [motion, setMotion] = useState({ baseDelay: isReduceMotion() ? 0 : INTRO_CONTENT_DELAY, epoch: 0 });
 
   // Screen enter: slide from the side we're moving towards (glass dashboard reference).
@@ -161,9 +161,9 @@ function Shell() {
     setTab(next);
     if (isReduceMotion()) return;
     setMotion((m) => ({ baseDelay: 140, epoch: m.epoch + 1 }));
-    setSkeleton(true);
+    setSkeleton((n) => n + 1);
     enter.setValue(0);
-    Animated.timing(enter, { toValue: 1, duration: 380, easing: EASE_OUT, useNativeDriver: true }).start(() => setSkeleton(false));
+    Animated.timing(enter, { toValue: 1, duration: 380, easing: EASE_OUT, useNativeDriver: true }).start();
   };
 
   return (
@@ -180,7 +180,7 @@ function Shell() {
         >
           {ready ? <Screen key={tab} tab={tab} /> : null}
         </Animated.View>
-        <Skeleton visible={skeleton} />
+        <Skeleton trigger={skeleton} />
       </MotionContext.Provider>
       <View style={[st.tabs, { paddingBottom: Math.max(insets.bottom, 8), backgroundColor: t.tabBar, borderTopColor: t.border }]}>
         <View style={st.tabRow} onLayout={(e) => setBarW(e.nativeEvent.layout.width)}>

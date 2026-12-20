@@ -3,7 +3,7 @@
     "name": "Wicktime",
     "slug": "wicktime",
     "scheme": "wicktime",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -23,7 +23,7 @@
         "NSAlarmKitUsageDescription": "Wicktime uses alarms so session, killzone and news alerts ring even in Silent mode and Focus.",
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "6"
+      "buildNumber": "7"
     },
     "android": {
       "package": "net.fksec.wicktime",
@@ -34,7 +34,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 6,
+      "versionCode": 7,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -42,6 +42,19 @@
       ]
     },
     "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B1220",
+          "image": "./assets/splash-blank.png",
+          "imageWidth": 100,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#0B1220",
+            "image": "./assets/splash-blank.png"
+          }
+        }
+      ],
       "@bacons/apple-targets",
       "expo-background-task",
       [

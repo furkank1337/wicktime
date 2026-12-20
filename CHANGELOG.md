@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.5.0 — 2026-12-20
+
+**English**
+- Killzones now follow the *ICT Killzones & Pivots [TFO]* indicator (New York time): NY AM is 09:30–11:00 (was 07:00–10:00), new NY Lunch 12:00–13:00, London Close removed. Asia, London and NY PM are unchanged. Existing installs get NY Lunch switched on and drop London Close from their lists and alarms.
+- Launch: the white placeholder image from the project template no longer flashes on start; the app opens on its own dark background straight into the intro.
+- Fixed: after switching tabs the placeholder cards of the transition could stay on screen, half transparent, behind the content (most visible on Calendar).
+
+**Türkçe**
+- Killzone'lar artık *ICT Killzones & Pivots [TFO]* indikatörüne göre (New York saati): NY AM 09:30–11:00 (önceden 07:00–10:00), yeni NY Lunch 12:00–13:00, London Close kaldırıldı. Asia, London ve NY PM aynı. Mevcut kurulumlarda NY Lunch açılır, London Close listelerden ve alarmlardan çıkar.
+- Açılış: proje şablonundan kalan beyaz görsel artık açılışta görünmüyor; uygulama kendi koyu zemininde doğrudan intro'ya açılıyor.
+- Düzeltildi: sekme değiştirdikten sonra geçişteki yer tutucu kartlar yarı saydam olarak içeriğin arkasında kalabiliyordu (en çok Takvim'de görünüyordu).
+
 ## v1.4.0 — 2026-12-20
 
 First public release of Wicktime by Trader Post.
