@@ -110,7 +110,9 @@ jobs:
           APK=android/app/build/outputs/apk/release/app-release.apk
           AAB=android/app/build/outputs/bundle/release/app-release.aab
           "$BT/apksigner" verify --verbose "$APK" | grep -E "Verified using|Verifies"
-          cert=$("$BT/apksigner" verify --print-certs "$APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          "$BT/apksigner" verify --print-certs "$APK" | grep -E "DN:|SHA-256" | tee /tmp/certs.txt
+          # Line format differs between build-tools versions ("Signer #1 …" / "Signer (minSdkVersion=…) …").
+          cert=$(grep -m1 -oE 'certificate SHA-256 digest: [0-9a-f]{64}' /tmp/certs.txt | awk '{print $NF}')
           echo "APK signer SHA-256: $cert"
           [ -n "$cert" ] || { echo "::error::could not read APK certificate"; exit 1; }
           [ "$cert" != "$TEMPLATE_DEBUG_CERT_SHA256" ] || { echo "::error::APK is signed with the PUBLIC template debug key"; exit 1; }
