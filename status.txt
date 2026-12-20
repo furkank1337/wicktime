@@ -1,0 +1,6 @@
+t=5s pid=2508
+t=15s pid=2508
+t=30s pid=2508
+    topResumedActivity=ActivityRecord{8cbb469 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t8}
+  ResumedActivity: ActivityRecord{8cbb469 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t8}
+after-grant pid=3895

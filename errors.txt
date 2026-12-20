@@ -1,0 +1,400 @@
+12-20 22:08:59.788   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:08:59.799   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:08:59.800   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:08:59.800   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:08:59.801   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:08:59.876  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:08:59.878  1071  1071 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:08:59.934  2508  2508 W SoLoader: Initializing SoLoader: 0
+12-20 22:08:59.935  2508  2508 W SoLoader: Recording new base apk path: /data/app/~~Ox1oCxxBmKmwjdPYvzuoRQ==/net.fksec.wicktime-MbwlPa81a2yle7NMZgRRnA==/base.apk
+12-20 22:08:59.935  2508  2508 W SoLoader: Previously recorded 0 base apk paths.
+12-20 22:08:59.936  2508  2508 I SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+12-20 22:08:59.936  2508  2508 I SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+12-20 22:08:59.936  2508  2508 I SoLoader: Preparing SO source: DirectApkSoSource[root = [/data/app/~~Ox1oCxxBmKmwjdPYvzuoRQ==/net.fksec.wicktime-MbwlPa81a2yle7NMZgRRnA==/base.apk!/lib/x86_64]]
+12-20 22:08:59.937  2508  2508 I SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /data/app/~~Ox1oCxxBmKmwjdPYvzuoRQ==/net.fksec.wicktime-MbwlPa81a2yle7NMZgRRnA==/lib/x86_64 flags = 0]]
+12-20 22:08:59.937  2508  2508 I SoLoader: init finish: 4 SO sources prepared
+12-20 22:08:59.937  2508  2508 W SoLoader: SoLoader initialized: 8
+12-20 22:08:59.954  1309  1471 E PhenotypeFlagCommitter: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-20 22:08:59.959   987   987 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:08:59.964   987  2524 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 60ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:08:59.968   987   987 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:08:59.968   987  2523 D NetworkMonitor/100: PROBE_DNS www.google.com 64ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:08:59.996   987  2524 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-20 22:09:00.011   987  2523 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-20 22:09:00.016   987  2522 D NetworkMonitor/100: PROBE_FALLBACK http://www.google.com/gen_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-20 22:09:00.065   554   810 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:00.084  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:00.131  1182  2196 W ChimeraSrvcProxy: Failed to read the buffer size file. Using default NullBinder reply size. java.io.FileNotFoundException: /data/user_de/0/com.google.android.gms/files/binder_buffer_size.txt: open failed: ENOENT (No such file or directory)
+12-20 22:09:00.155   554   810 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:00.231  1182  2196 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-20 22:09:00.246  2508  2541 I ExpoModulesCore: ✅ AppContext was initialized
+12-20 22:09:00.338  2508  2542 I ExpoModulesCore: ✅ JSI interop was installed
+12-20 22:09:00.345  2508  2542 I ExpoModulesCore: ✅ Constants were exported
+12-20 22:09:00.349  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:00.370  2508  2542 I ReactNativeJS: Running "main"
+12-20 22:09:00.388  1200  2238 E OneSearchSuggestProvider: io.grpc.StatusRuntimeException: CANCELLED
+12-20 22:09:00.429  1182  1195 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-20 22:09:01.129  1394  1459 W WellbeingSettingsProvid: java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 445896 nanoseconds delay) for lep@16a39ad[status=PENDING, info=[inputFuture=[leo@9b74e2[status=PENDING, setFuture=[ldw@899d073[status=PENDING, info=[inputFuture=[lep@2f2fb30[status=PENDING, info=[inputFuture=[lep@11dc3a9[status=PENDING, info=[inputFuture=[lfl@8fffd2e[status=PENDING, info=[futures=[lep@3b700cf[status=PENDING, info=[inputFuture=[lep@6449a5c[status=PENDING, info=[inputFuture=[lgj@165f165[status=PENDING, info=[delegate=[lhp@112be3a[status=PENDING, setFuture=[lep@5ccdaeb[status=PENDING, info=[inputFuture=[leo@faf0048[status=PENDING, info=[inputFuture=[lgj@f493ee1[status=PENDING, info=[delegate=[lhp@65e8406[status=PENDING, setFuture=[leo@51c3ac7[status=PENDING, info=[function=[propagating=[cer@3d7d8f4]]]]]]]]]], function=[propagating=[car@7b9e81d]]]]], function=[propagating=[cau@24eda92]]]]]]]]]], function=[propagating=[cag@117bc63]]]]], function=[propagating=[cme@a139060]]]]]]]], function=[propagating=[dhi@a91e919]]]]], function=[propagating=[bxu@77c0dde]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[cau@3bfbbbf]]]]]]], function=[propagating=[bxu@891528c]]]]
+12-20 22:09:01.301  1182  1607 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-20 22:09:01.317  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:01.464   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:01.495   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:01.497   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:01.566  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:02.077   987   987 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:09:02.081   987  2627 D NetworkMonitor/100: PROBE_DNS www.google.com 56ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:09:02.092   987   987 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:09:02.092   987  2628 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 70ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:09:02.110   987  2628 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-20 22:09:02.123   987  2627 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-20 22:09:02.144   987  2625 D NetworkMonitor/100: PROBE_FALLBACK http://play.googleapis.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+12-20 22:09:02.210   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.212   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.222   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.249   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.263   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.311   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.317   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.319   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.324   987  1045 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-20 22:09:02.352   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.356   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.377   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.377   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.430  1345  1652 E SuperpacksManagerImpl: Caused by: nig: REQUEST_ERROR: java.net.UnknownHostException: Unable to resolve host "dl.google.com": No address associated with hostname, url: https://dl.google.com/android/voice/gboard/terse/superpacks-manifest-20191212.json
+12-20 22:09:02.430  1345  1827 W SpeechPackManager: Caused by: nig: REQUEST_ERROR: java.net.UnknownHostException: Unable to resolve host "dl.google.com": No address associated with hostname, url: https://dl.google.com/android/voice/gboard/terse/superpacks-manifest-20191212.json
+12-20 22:09:02.565  1345  1652 E SuperpacksManagerImpl: Caused by: nig: REQUEST_ERROR: java.net.UnknownHostException: Unable to resolve host "www.gstatic.com": No address associated with hostname, url: https://www.gstatic.com/android/keyboard/dictionarypack/GalileoGalilei-normal/metadata.json
+12-20 22:09:02.568  1345  1721 E SuperDelight: Caused by: nig: REQUEST_ERROR: java.net.UnknownHostException: Unable to resolve host "www.gstatic.com": No address associated with hostname, url: https://www.gstatic.com/android/keyboard/dictionarypack/GalileoGalilei-normal/metadata.json
+12-20 22:09:02.767  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:02.793  2035  2059 E FirebaseMessaging: java.util.concurrent.ExecutionException: com.google.firebase.installations.zzm: Firebase Installations Service is unavailable. Please try again later.
+12-20 22:09:02.867  1584  1833 E A       : com.google.android.libraries.geller.portable.GellerException: Code: INVALID_ARGUMENT, Message: Account name is null.
+12-20 22:09:02.878  1546  2002 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-20 22:09:02.906   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.908   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.916  1309  2408 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-20 22:09:02.922   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.923   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.932   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:02.970  1309  2621 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-20 22:09:03.082  2035  2059 E FirebaseMessaging: Topic sync or token retrieval failed on hard failure exceptions: java.util.concurrent.ExecutionException: java.io.IOException: AUTHENTICATION_FAILED. Won't retry the operation.
+12-20 22:09:03.303  1546  1898 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:03.333  1182  1195 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-20 22:09:03.358  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:03.363  1071  1071 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:03.647  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:03.656  1071  1071 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:03.736  1309  2678 E constellation: java.io.IOException: AUTHENTICATION_FAILED
+12-20 22:09:03.779  1546  1746 W AiAiAutofill: java.lang.SecurityException: caller is not user's Augmented Autofill Service
+12-20 22:09:03.803  2693  2729 E RkpdRegistrationBinder: com.android.rkpdapp.RkpdException: No network detected.
+12-20 22:09:03.809   171   179 W keystore2: system/security/keystore2/src/remote_provisioning.rs:98 - Error occurred: system/security/keystore2/rkpd_client/src/lib.rs:194: GetKeyCallback failed: r#ERROR_PENDING_INTERNET_CONNECTIVITY "ERROR_PENDING_INTERNET_CONNECTIVITY: No network detected."
+12-20 22:09:03.869  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:03.874  1071  1071 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:04.072  1182  1672 E czvb    : java.lang.InterruptedException
+12-20 22:09:04.333  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:04.665  1182  1439 W VerdictProvider: failed to get decision from server [gbzy{code=UNAVAILABLE, description=Unable to resolve host gmscompliance-pa.googleapis.com, cause=java.lang.RuntimeException: java.net.UnknownHostException: Unable to resolve host "gmscompliance-pa.googleapis.com": No address associated with hostname
+12-20 22:09:04.665  1182  1439 W VerdictProvider: Caused by: java.net.UnknownHostException: Unable to resolve host "gmscompliance-pa.googleapis.com": No address associated with hostname
+12-20 22:09:04.665  1182  1439 W VerdictProvider: Caused by: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+12-20 22:09:04.665  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:04.700  1182  1707 W AsyncOperation: OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-20 22:09:05.039  1182  2444 E etxo    : RuntimeException while executing runnable etyd{aasn@44a891b} with executor MoreExecutors.directExecutor()
+12-20 22:09:05.039  1182  2444 E etxo    : java.lang.NullPointerException: Attempt to get length of null array
+12-20 22:09:05.195   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:05.198   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:05.274   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:05.274   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:05.278   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:05.285   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:05.490  1182  1758 W AsyncOperation: OperationException[Status{statusCode=Empty (package not registered?) or malformed snapshot token for null: , resolution=null}]
+12-20 22:09:05.586  2035  2818 I WM-WorkerWrapper: androidx.work.impl.WorkerStoppedException
+12-20 22:09:05.660   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:05.680   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:05.704   987  1045 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-20 22:09:05.951  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:05.956  1071  1071 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:05.973   554   814 W FileUtils: android.system.ErrnoException: chmod failed: ENOENT (No such file or directory)
+12-20 22:09:05.991   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:05.995   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.000   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.000   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.000   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.149  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:06.149  1071  1071 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:06.155   359   392 I netd    : networkAddInterface(101, eth0) -> ServiceSpecificException(64, "Machine is not on the network") <0.10ms>
+12-20 22:09:06.157   554   821 W ConnectivityService: Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-20 22:09:06.160   359   392 I netd    : networkAddRouteParcel(101, RouteInfoParcel{destination: 10.0.2.0/24, ifName: eth0, nextHop: , mtu: 0}) -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+12-20 22:09:06.160   554   821 E ConnectivityService: Exception in addRoute for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-20 22:09:06.162   359   392 I netd    : networkAddRouteParcel(101, RouteInfoParcel{destination: 0.0.0.0/0, ifName: eth0, nextHop: 10.0.2.2, mtu: 1500}) -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+12-20 22:09:06.163   554   821 E ConnectivityService: Exception in addRoute for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-20 22:09:06.180   554   821 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.182   987   987 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:09:06.184   987   987 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:09:06.185   987  2886 D NetworkMonitor/100: PROBE_DNS www.google.com 25ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:09:06.185   987  2887 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 24ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-20 22:09:06.197   987  2886 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-20 22:09:06.198   987  2887 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-20 22:09:06.217   987  2885 D NetworkMonitor/100: PROBE_FALLBACK http://www.google.com/gen_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-20 22:09:06.238   554   821 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.242  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:06.252   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.252   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.256   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.256   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.275   554   821 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.282  1182  1491 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-20 22:09:06.337  1394  1459 W WellbeingSettingsProvid: java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 149264 nanoseconds delay) for lep@b733746[status=PENDING, info=[inputFuture=[leo@10a0d07[status=PENDING, setFuture=[ldw@ba9de34[status=PENDING, info=[inputFuture=[lep@93fa45d[status=PENDING, info=[inputFuture=[lep@11b81d2[status=PENDING, info=[inputFuture=[lfl@4b072a3[status=PENDING, info=[futures=[lep@f20a9a0[status=PENDING, info=[inputFuture=[lep@6572959[status=PENDING, info=[inputFuture=[lgj@58be91e[status=PENDING, info=[delegate=[lhp@8cd95ff[status=PENDING, setFuture=[lep@576bfcc[status=PENDING, info=[inputFuture=[leo@5c80215[status=PENDING, info=[inputFuture=[lgj@809792a[status=PENDING, info=[delegate=[lhp@f6f931b[status=PENDING, setFuture=[leo@3360cb8[status=PENDING, info=[function=[propagating=[cer@433aa91]]]]]]]]]], function=[propagating=[car@51dfdf6]]]]], function=[propagating=[cau@36a45f7]]]]]]]]]], function=[propagating=[cag@99b3c64]]]]], function=[propagating=[cme@cd75ecd]]]]]]]], function=[propagating=[dhi@6240382]]]]], function=[propagating=[bxu@ef34a93]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[cau@f01bad0]]]]]]], function=[propagating=[bxu@7881ac9]]]]
+12-20 22:09:06.411  1584  1802 E A       : com.google.android.libraries.geller.portable.GellerException: Code: INVALID_ARGUMENT, Message: Account name is null.
+12-20 22:09:06.436   554   821 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.557   554   845 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.557   554   845 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.601   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.616   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.618   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.630   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.650   554  2283 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.652   554  2283 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.652   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.656   554   810 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.656   554  2283 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.656  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:06.659   554  2283 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.678   554  1701 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.679   554  1701 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.680   554  1701 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.685   554   810 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.685   554  1701 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.696   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.700   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.703   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.704   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.708   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.726   554   810 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.763   554   810 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.797   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.823   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.846   554   821 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.848   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.888   554   821 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.917   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.931   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.944  2693  2960 E RkpdPeriodicProvisioner: Error fetching configuration from the RKP server
+12-20 22:09:06.944  2693  2960 E RkpdPeriodicProvisioner: com.android.rkpdapp.RkpdException: Error getting data from server.
+12-20 22:09:06.944  2693  2960 E RkpdPeriodicProvisioner: 	at com.android.rkpdapp.interfaces.ServerInterface.makeNetworkError(ServerInterface.java:290)
+12-20 22:09:06.951   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:06.971  1309  2621 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-20 22:09:06.986   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.063   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.070   554   810 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.105   554   810 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.115  1584  1803 E DeviceChannelFetcher: java.util.NoSuchElementException: No value present
+12-20 22:09:07.137   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.138   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.147   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.166   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.166   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.168  1309  2408 W SingleHostAsyncVerifier: Error performing check:  [CONTEXT service_id=244 ]
+12-20 22:09:07.196   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.197   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.206   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.221   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.224   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.252   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.253   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.261  1182  2464 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:07.267   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.268   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.270   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.291   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.291   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.301   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.311   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.315   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.320   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.322   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.326   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.326   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.347  1182  2464 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:07.420  1309  1471 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:07.501   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.501   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.519  1182  2170 W SemanticLocation: java.util.concurrent.TimeoutException: Waited 10000 milliseconds (plus 103330 nanoseconds delay) for etvv@25a0cd4[status=PENDING, info=[function=[ddbg@caae172]]]
+12-20 22:09:07.566  1309  1471 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:07.589   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.589   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.590   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.592   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.594   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.594   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.634  1182  2170 W SemanticLocation: [MDD] ModelBundleMetadata: File not found: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/default_model_bundle_metadata.pb: open failed: ENOENT (No such file or directory) [CONTEXT service_id=173 ]
+12-20 22:09:07.634  1182  2170 W SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/default_model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-20 22:09:07.634  1182  2170 W SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-20 22:09:07.639   987  1045 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-20 22:09:07.641  1182  2170 W SemanticLocation: [MDD] ModelBundleMetadata: File not found: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory) [CONTEXT service_id=173 ]
+12-20 22:09:07.641  1182  2170 W SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-20 22:09:07.641  1182  2170 W SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-20 22:09:07.672   554   611 E ActivityManager: Unable to freeze binder for 3026: java.lang.RuntimeException: Unable to freeze/unfreeze binder
+12-20 22:09:07.673   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.676   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.678  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:07.682   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.710   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.722   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.723   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:07.744  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:07.745  1071  1071 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:07.777  1182  2170 W SemanticLocation: [MDD] ModelBundleMetadata: File not found: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory) [CONTEXT service_id=173 ]
+12-20 22:09:07.777  1182  2170 W SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-20 22:09:07.777  1182  2170 W SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-20 22:09:07.778  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:07.804  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:07.810  1182  2170 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:07.836  1182  2170 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:07.860  1309  2428 W GCM-GMS : Failed to get registration: java.io.IOException: AUTHENTICATION_FAILED
+12-20 22:09:07.878  1584  1584 E A       : onError
+12-20 22:09:07.884  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:07.956   554  2405 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10139, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10139 has no location permission
+12-20 22:09:08.108  1182  1607 W Looper  : java.lang.RuntimeException: Handler (angj) {8ea7921} sendMessageAtTime() called with no mQueue
+12-20 22:09:08.110  1182  1461 W Looper  : java.lang.RuntimeException: Handler (angj) {8ea7921} sendMessageAtTime() called with no mQueue
+12-20 22:09:08.163   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.181   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.193   987  1045 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-20 22:09:08.197   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.212   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.258   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.259   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.272   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.287  1075  1098 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-20 22:09:08.308  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:08.308  1071  1071 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:08.315   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.316   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.328   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.333   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.337   554   812 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.423  1182  2172 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:08.453  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:08.456  1182  2172 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:08.471  1075  1093 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-20 22:09:08.481  1075  1432 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-20 22:09:08.561  1071  1071 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-20 22:09:08.676   554   572 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.679   554   572 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.683   554  1930 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:08.715  1075  1098 E HardwareInfoFeatureProviderImpl: java.lang.NumberFormatException: For input string: "E"
+12-20 22:09:08.721  1075  1432 W BaseSearchIndex: Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@a417c91, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+12-20 22:09:08.736  1075  1098 E Settings: Error while retrieving application info for package com.google.android.apps.accessibility.magnifier
+12-20 22:09:08.736  1075  1098 E Settings: android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.accessibility.magnifier
+12-20 22:09:08.736  1075  1098 E Settings: Error while retrieving application info for package com.google.android.apps.tips
+12-20 22:09:08.736  1075  1098 E Settings: android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tips
+12-20 22:09:08.748  1309  1577 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:08.764  1075  1093 W BaseSearchIndex: Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@a417c91, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+12-20 22:09:08.792  1309  1577 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:08.921  1075  1432 W BaseSearchIndex: Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@3578986, e: java.lang.IllegalArgumentException: Lifecycle must be set
+12-20 22:09:08.926  1075  1093 W BaseSearchIndex: Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@3578986, e: java.lang.IllegalArgumentException: Lifecycle must be set
+12-20 22:09:09.018   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:09.018   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:09.019   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:09.019   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:09.019   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:09.032  1182  2196 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-20 22:09:09.264  1075  1098 W BaseSearchIndex: Error initializing controller in fragment: com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment$1@a417c91, e: java.lang.IllegalStateException: Cannot invoke setValue on a background thread
+12-20 22:09:09.519  1075  1098 W BaseSearchIndex: Error initializing controller in fragment: com.android.settings.network.NetworkDashboardFragment$1@3578986, e: java.lang.IllegalArgumentException: Lifecycle must be set
+12-20 22:09:09.685   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:09.695   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:09.704   554   634 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.017  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:10.168  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:10.339  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:10.445  1182  2170 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-20 22:09:10.455  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:10.488  3146  3185 W Safetyhub.EmergencySearchIndexablesProvider: Error getting setting item searchables
+12-20 22:09:10.488  3146  3185 W Safetyhub.EmergencySearchIndexablesProvider: java.util.concurrent.ExecutionException: java.lang.IllegalStateException: No account, cannot provide search indexables
+12-20 22:09:10.488  3146  3185 W Safetyhub.EmergencySearchIndexablesProvider: Caused by: java.lang.IllegalStateException: No account, cannot provide search indexables
+12-20 22:09:10.508  3146  3185 W Safetyhub.EmergencySearchIndexablesProvider: Error getting setting item searchables
+12-20 22:09:10.508  3146  3185 W Safetyhub.EmergencySearchIndexablesProvider: java.util.concurrent.ExecutionException: java.lang.IllegalStateException: No account, cannot provide search indexables
+12-20 22:09:10.508  3146  3185 W Safetyhub.EmergencySearchIndexablesProvider: Caused by: java.lang.IllegalStateException: No account, cannot provide search indexables
+12-20 22:09:10.521  3142  3142 W GnpSdk  : java.lang.NullPointerException: Attempt to invoke interface method 'java.lang.Object eeaz.b()' on a null object reference
+12-20 22:09:10.675   554  2360 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.675   554  2360 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.675   554  2360 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.675   554  2360 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.728   554   647 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.729   554   647 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.729   554   647 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.729   554   647 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.741   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.753   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.754   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.755   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.782   554  2362 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.782   554  2362 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.784   554  2362 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.785   554  2362 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.805   554  1196 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.805   554  1196 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.807   554  1196 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.808   554  1196 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.822  1182  2479 W Looper  : java.lang.RuntimeException: Handler (angj) {407237a} sendMessageAtTime() called with no mQueue
+12-20 22:09:10.822   554   572 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.822   554   572 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.823   554   572 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.823   554   572 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.916   554  1927 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.918   554  1927 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.919   554  1202 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.927   554  2360 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.928   554  2360 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.929   554  2360 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.930   554  2360 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.947   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.947   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.948   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.949   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.983   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.983   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.984   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:10.986   554  1704 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.031   554  2362 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.031   554  2362 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.032   554  2362 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.032   554  2362 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.275  1200  1240 W PackageManager: android.content.res.Resources$NotFoundException: String resource ID #0x7f130786
+12-20 22:09:11.366  1182  2226 E gclu    : java.lang.RuntimeException: ManagedChannel allocation site
+12-20 22:09:11.407  3142  3242 E BlockableFutures: java.lang.IllegalStateException: Cannot block on non-blocking thread: BG Thread #2
+12-20 22:09:11.429  1182  1374 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:11.434  1309  1577 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:11.443   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.443   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.443   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.455  1182  1374 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:11.517  1309  1577 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:11.613  3142  3295 I BugleRcs: android.content.pm.PackageManager$NameNotFoundException: com.google.android.ims
+12-20 22:09:11.803   554  1024 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.805   554  1024 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.808   554  1024 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.808   554  1024 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.919   554  1930 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.919   554  1930 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.919   554  1930 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.920   554  1930 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.920   554  2361 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.920   554  2361 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.921   554  1230 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:11.924  1309  1577 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:12.021   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.021   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.023   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.023   554   814 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.047  1182  2479 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-20 22:09:12.053  1309  1577 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-20 22:09:12.272   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.272   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.272   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.272   554  1700 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.557   554  1024 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.564   554  1024 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.570   554  1024 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.577   554  1024 W BestClock: java.time.DateTimeException: Missing network time fix
+12-20 22:09:12.640  1075  1098 W SliceDataConverter: java.lang.IllegalStateException: Invalid preference controller: com.android.settings.accessibility.VibrationMainSwitchPreferenceController
+12-20 22:09:12.640  1075  1098 W SliceDataConverter: Caused by: java.lang.reflect.InvocationTargetException
+12-20 22:09:12.640  1075  1098 W SliceDataConverter: Caused by: java.lang.RuntimeException: Can't create handler inside thread Thread[binder:1075_3,5,main] that has not called Looper.prepare()
+12-20 22:09:12.654  1309  2309 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed

@@ -1,0 +1,14 @@
+Starting: Intent { cmp=net.fksec.wicktime/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: net.fksec.wicktime/.MainActivity
+TotalTime: 1014
+WaitTime: 1015
+Complete
+Starting: Intent { cmp=net.fksec.wicktime/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: net.fksec.wicktime/.MainActivity
+TotalTime: 945
+WaitTime: 1030
+Complete
