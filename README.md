@@ -355,7 +355,7 @@ v1.4.0'dan önceki derlemeler (Seans / Sessora / ilk Wicktime test APK'ları) fa
 - Yalnızca hazır sesler var (özel ses, widget, Live Activity ve "Bugünü sustur" kutucuğu sadece telefon uygulamalarında).
 - İlk ziyaretten sonra çevrimdışı da açılır (service worker). Gömülü takvim her yayında yenilenir; site, takvim hattı çalıştıktan sonra her gün yeniden derlenir.
 - `.github/workflows/web.yml` ile GitHub Pages'e yayınlanır (Settings → Pages → Source: **GitHub Actions**, özel alan adı `wicktime.today`). `.github/scripts/check_web.py` kırık bağlantı, dış script ya da eksik CSP olursa derlemeyi durdurur.
-- Gizlilik politikası ve KVKK aydınlatma metni: [wicktime.today/tr/gizlilik](https://wicktime.today/tr/gizlilik/) (Ayarlar → Hakkında'dan da açılır).
+- Gizlilik politikası: [wicktime.today/tr/gizlilik](https://wicktime.today/tr/gizlilik/) (Ayarlar → Hakkında'dan da açılır).
 
 ### Gizlilik
 
