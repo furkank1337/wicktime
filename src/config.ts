@@ -9,6 +9,7 @@ export const SYNC_MIN_INTERVAL_MS = 6 * 3_600_000;
 export const BACKGROUND_TASK = 'seans-refresh';
 
 export const APP_NAME = 'Wicktime';
-export const APP_VERSION = '1.4.0';
+export const APP_VERSION = '1.5.0'; // must equal app.json "version" (checked by test/config.test.ts)
 export const PUBLISHER = 'Trader Post';
 export const CONTACT_EMAIL = 'turkishtraders1337@gmail.com';
+export const RELEASES_URL = 'https://github.com/furkank1337/wicktime/releases/latest';

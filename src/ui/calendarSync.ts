@@ -1,8 +1,8 @@
-import { Alert } from 'react-native';
 import { toZoned } from '../engine';
 import type { Strings } from '../i18n';
 import { refresh } from '../state/orchestrator';
 import { BUNDLED_UNTIL, updateSettings } from '../state/store';
+import { showDialog } from './dialog';
 
 /** "16 Dec 2027" style date in the device zone. */
 export function fmtDay(ts: number, T: Strings): string {
@@ -15,7 +15,7 @@ export function fmtDay(ts: number, T: Strings): string {
  * device (IP + basic device info), to whom (GitHub, possibly USA) and how often. Only "Allow" enables it.
  */
 export function askCalendarSync(T: Strings): void {
-  Alert.alert(T.sync.alertTitle, T.sync.alertBody(fmtDay(BUNDLED_UNTIL, T)), [
+  showDialog(T.sync.alertTitle, T.sync.alertBody(fmtDay(BUNDLED_UNTIL, T)), [
     { text: T.sync.notNow, style: 'cancel' },
     {
       text: T.sync.allow,

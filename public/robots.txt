@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wicktime.today/sitemap.xml

@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+**English**
+- Web app at wicktime.today, built from the same code: settings saved in the browser, alarms with sound, full-screen alarm and system notifications while the tab or installed app is open, offline start, installable from the browser. Deployed to GitHub Pages by `.github/workflows/web.yml`.
+- Privacy policy pages (English, and Turkish with the KVKK notice) at wicktime.today/privacy and /tr/gizlilik, linked from Settings → About.
+- Dialogs (calendar-update consent, test alarm, sound deletion) now also work in the browser.
+- Fixed: About showed v1.4.0 in the v1.5.0 build; a test now keeps the version in step with app.json.
+
+**Türkçe**
+- wicktime.today web uygulaması, aynı koddan: ayarlar tarayıcıda saklanır; sekme ya da yüklü uygulama açıkken sesli, tam ekran alarm ve sistem bildirimi; çevrimdışı açılış; tarayıcıdan yüklenebilir. `.github/workflows/web.yml` ile GitHub Pages'e yayınlanır.
+- Gizlilik politikası sayfaları (İngilizce, ve KVKK aydınlatma metniyle Türkçe): wicktime.today/privacy ve /tr/gizlilik; Ayarlar → Hakkında'dan açılır.
+- Onay pencereleri (takvim güncelleme izni, test alarmı, ses silme) artık tarayıcıda da çalışıyor.
+- Düzeltildi: v1.5.0 derlemesinde Hakkında bölümü v1.4.0 gösteriyordu; artık bir test sürümü app.json ile eşit tutuyor.
+
 ## v1.5.0 — 2026-12-20
 
 **English**

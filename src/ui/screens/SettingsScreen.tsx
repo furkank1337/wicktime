@@ -1,6 +1,6 @@
 import React from 'react';
 import { Image, Linking, Platform, Pressable, ScrollView, Text, View } from 'react-native';
-import { APP_NAME, APP_VERSION, CONTACT_EMAIL, PUBLISHER } from '../../config';
+import { APP_NAME, APP_VERSION, CONTACT_EMAIL, PUBLISHER, RELEASES_URL } from '../../config';
 import { KILLZONES, SESSIONS, fmtTime, type Lang, type ZoneId } from '../../engine';
 import { useT } from '../../i18n';
 import { BUNDLED_UNTIL, updateSettings, useStore } from '../../state/store';
@@ -113,7 +113,7 @@ export function SettingsScreen() {
 
       <Card i={6}>
         <H>{S.widgets}</H>
-        <Sub>{Platform.OS === 'ios' ? S.widgetsIos : S.widgetsAndroid}</Sub>
+        <Sub>{Platform.OS === 'ios' ? S.widgetsIos : Platform.OS === 'web' ? S.widgetsWeb : S.widgetsAndroid}</Sub>
       </Card>
 
       <Card i={7}>
@@ -126,6 +126,14 @@ export function SettingsScreen() {
         <Pressable onPress={() => Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${APP_NAME} v${APP_VERSION}`)}`)} hitSlop={6}>
           <Text style={{ color: th.accent, fontSize: 13, marginTop: 4 }}>{CONTACT_EMAIL}</Text>
         </Pressable>
+        <Pressable onPress={() => Linking.openURL(S.privacyUrl)} hitSlop={6} accessibilityRole="link">
+          <Text style={{ color: th.accent, fontSize: 13, marginTop: 8 }}>{S.privacy}</Text>
+        </Pressable>
+        {Platform.OS === 'web' && (
+          <Pressable onPress={() => Linking.openURL(RELEASES_URL)} hitSlop={6} accessibilityRole="link">
+            <Text style={{ color: th.accent, fontSize: 13, marginTop: 8 }}>{S.getApp}</Text>
+          </Pressable>
+        )}
       </Card>
     </ScrollView>
   );

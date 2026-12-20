@@ -2,10 +2,12 @@
 """Synthesizes the built-in alarm sounds (original, royalty-free) and writes
    iOS:     modules/session-bridge/ios/Sounds/<id>.caf   (IMA4, ≤30 s – UNNotification/AlarmKit limit)
    Android: modules/session-bridge/android/src/main/res/raw/<id>.ogg
-Requires ffmpeg. Run from the project root: python3 scripts/gen_sounds.py"""
+   Web:     public/sounds/<id>.m4a (AAC, plays in every browser)
+Requires ffmpeg. Run from the project root: python3 scripts/gen_sounds.py [--web]  (--web: browser files only)"""
 import math
 import struct
 import subprocess
+import sys
 import tempfile
 import wave
 from pathlib import Path
@@ -14,6 +16,7 @@ SR = 22050
 ROOT = Path(__file__).resolve().parents[1]
 IOS = ROOT / "modules/session-bridge/ios/Sounds"
 AND = ROOT / "modules/session-bridge/android/src/main/res/raw"
+WEB = ROOT / "public/sounds"
 
 
 def env(t, a, d):
@@ -78,15 +81,18 @@ def write_wav(path, samples):
 
 
 def main():
-    IOS.mkdir(parents=True, exist_ok=True)
-    AND.mkdir(parents=True, exist_ok=True)
+    web_only = "--web" in sys.argv
+    for d in ([] if web_only else [IOS, AND]) + [WEB]:
+        d.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         for sid, fn in SOUNDS.items():
             samples = fn()[: SR * 28]
             wav = Path(td) / f"{sid}.wav"
             write_wav(wav, samples)
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-c:a", "adpcm_ima_qt", "-f", "caf", str(IOS / f"{sid}.caf")], check=True)
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-c:a", "libvorbis", "-q:a", "3", str(AND / f"{sid}.ogg")], check=True)
+            if not web_only:
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-c:a", "adpcm_ima_qt", "-f", "caf", str(IOS / f"{sid}.caf")], check=True)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-c:a", "libvorbis", "-q:a", "3", str(AND / f"{sid}.ogg")], check=True)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", "-map_metadata", "-1", str(WEB / f"{sid}.m4a")], check=True)
             print(sid, f"{len(samples)/SR:.1f}s")
 
 

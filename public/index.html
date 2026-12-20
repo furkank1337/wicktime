@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="Forex sessions, ICT killzones, alarms and the economic calendar in your time zone. Free and open source." />
+    <meta name="theme-color" content="#0B1220" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Same-origin only. 'unsafe-inline' styles: react-native-web writes its styles at runtime. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; connect-src 'self' https://furkank1337.github.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Wicktime" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wicktime.today/" />
+    <meta property="og:title" content="Wicktime" />
+    <meta property="og:description" content="Forex sessions, ICT killzones, alarms and the economic calendar in your time zone. Free and open source." />
+    <meta property="og:image" content="https://wicktime.today/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" hreflang="en" href="https://wicktime.today/" />
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background: #0b1220;
+      }
+      body {
+        overflow: hidden;
+        overscroll-behavior: none;
+        margin: 0;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      noscript p {
+        color: #f8fafc;
+        font: 16px/1.5 system-ui, sans-serif;
+        max-width: 32em;
+        margin: 20vh auto 0;
+        padding: 0 24px;
+      }
+      noscript a {
+        color: #34d399;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      <p>
+        Wicktime needs JavaScript to show live sessions and alarms. The Android app works without a browser:
+        <a href="https://github.com/furkank1337/wicktime/releases/latest">download it from GitHub</a>.
+      </p>
+    </noscript>
+    <div id="root"></div>
+  </body>
+</html>

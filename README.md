@@ -6,10 +6,11 @@
 
 <p align="center">
   Forex market sessions, ICT killzones and economic-calendar alarms with home and lock screen widgets.<br>
-  Offline-first Android &amp; iOS app by <b>Trader Post</b>.
+  Offline-first Android &amp; iOS app and web app by <b>Trader Post</b>.
 </p>
 
 <p align="center">
+  <a href="https://wicktime.today">wicktime.today</a> ·
   <a href="https://github.com/furkank1337/wicktime/releases/latest">Download</a> ·
   <a href="#english">English</a> ·
   <a href="#türkçe">Türkçe</a> ·
@@ -101,6 +102,19 @@ apksigner verify --print-certs wicktime-*.apk
 Builds made before v1.4.0 (Seans / Sessora / early Wicktime test APKs) were signed with a different key. Uninstall them first; Android will not install v1.4.0 over them.
 
 **iOS:** not published yet.
+
+**Web:** open [wicktime.today](https://wicktime.today) in any browser. It is the same app built for the web, and it can be installed from the browser menu (Install app / Add to Home Screen). See [Web app](#web-app).
+
+### Web app
+
+`wicktime.today` runs the same code as the phone apps (react-native-web), so sessions, killzones, the calendar, the week view, alarms, themes and both languages behave the same.
+
+- Settings are saved in the browser (`localStorage`). No cookies, no analytics, nothing loaded from other sites; a Content-Security-Policy allows the site's own files plus the optional calendar download only.
+- **Alarms ring while Wicktime is open in a tab or installed as an app:** full-screen alarm with sound, and a system notification if you allow notifications. A static site has no push server, so nothing can ring while the browser is fully closed; use the Android app for that.
+- Built-in sounds only (custom sounds, widgets, Live Activities and the Mute today tile are native-only).
+- Works offline after the first visit (service worker). The built-in calendar is refreshed on every deploy; the site is rebuilt daily after the calendar pipeline runs.
+- Deployed by `.github/workflows/web.yml` to GitHub Pages (Settings → Pages → Source: **GitHub Actions**, custom domain `wicktime.today`). `.github/scripts/check_web.py` fails the build on broken links, external scripts or a missing CSP.
+- Privacy policy: [wicktime.today/privacy](https://wicktime.today/privacy/) (also linked from Settings → About).
 
 ### Privacy
 
@@ -329,6 +343,19 @@ apksigner verify --print-certs wicktime-*.apk
 v1.4.0'dan önceki derlemeler (Seans / Sessora / ilk Wicktime test APK'ları) farklı bir anahtarla imzalıydı. Önce onları kaldır; Android v1.4.0'ı üstlerine kurmaz.
 
 **iOS:** henüz yayınlanmadı.
+
+**Web:** [wicktime.today](https://wicktime.today) adresini herhangi bir tarayıcıda aç. Aynı uygulamanın web için derlenmiş hali; tarayıcı menüsünden uygulama olarak yüklenebilir (Uygulamayı yükle / Ana ekrana ekle). Ayrıntılar: [Web uygulaması](#web-uygulaması).
+
+### Web uygulaması
+
+`wicktime.today` telefon uygulamalarıyla aynı kodu çalıştırır (react-native-web); seanslar, killzone'lar, takvim, hafta görünümü, alarmlar, temalar ve iki dil aynı şekilde çalışır.
+
+- Ayarlar tarayıcıda saklanır (`localStorage`). Çerez yok, analiz yok, başka sitelerden bir şey yüklenmez; Content-Security-Policy yalnızca sitenin kendi dosyalarına ve isteğe bağlı takvim indirmesine izin verir.
+- **Alarmlar, Wicktime bir sekmede açıkken ya da uygulama olarak yüklüyken çalar:** sesli tam ekran alarm ve izin verirsen sistem bildirimi. Statik bir sitede bildirim gönderen sunucu olmadığı için tarayıcı tamamen kapalıyken alarm çalamaz; bunun için Android uygulamasını kullan.
+- Yalnızca hazır sesler var (özel ses, widget, Live Activity ve "Bugünü sustur" kutucuğu sadece telefon uygulamalarında).
+- İlk ziyaretten sonra çevrimdışı da açılır (service worker). Gömülü takvim her yayında yenilenir; site, takvim hattı çalıştıktan sonra her gün yeniden derlenir.
+- `.github/workflows/web.yml` ile GitHub Pages'e yayınlanır (Settings → Pages → Source: **GitHub Actions**, özel alan adı `wicktime.today`). `.github/scripts/check_web.py` kırık bağlantı, dış script ya da eksik CSP olursa derlemeyi durdurur.
+- Gizlilik politikası ve KVKK aydınlatma metni: [wicktime.today/tr/gizlilik](https://wicktime.today/tr/gizlilik/) (Ayarlar → Hakkında'dan da açılır).
 
 ### Gizlilik
 

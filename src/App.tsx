@@ -3,7 +3,7 @@ import { Animated, AppState, Image, Linking, Pressable, StyleSheet, Text, View }
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Bridge } from '../modules/session-bridge';
+import { Bridge, isWeb } from '../modules/session-bridge';
 import { getState, hydrate, setState, subscribe, useStore } from './state/store';
 import { consumePendingAction, muteToday, refresh } from './state/orchestrator';
 import { registerBackgroundRefresh } from './state/background';
@@ -16,6 +16,8 @@ import { SettingsScreen } from './ui/screens/SettingsScreen';
 import { Intro, INTRO_CONTENT_DELAY } from './ui/Intro';
 import { EASE_OUT, MotionContext, Skeleton, isReduceMotion } from './ui/motion';
 import { THEMES, useTheme, type Theme } from './ui/theme';
+import { DialogHost } from './ui/dialog';
+import { WebAlarm } from './ui/WebAlarm';
 
 type Tab = 'today' | 'calendar' | 'week' | 'alarms' | 'settings';
 const TABS: Tab[] = ['today', 'calendar', 'week', 'alarms', 'settings'];
@@ -35,7 +37,8 @@ function useBoot() {
     (async () => {
       const first = !getState().settings.onboarded;
       if (first) {
-        const c = await Bridge.requestPermissions();
+        // Browsers only show the notification prompt after a tap, so the web build asks from the Alarms screen.
+        const c = isWeb ? await Bridge.getCapabilities() : await Bridge.requestPermissions();
         setState({ caps: c, settings: { ...getState().settings, onboarded: true } });
       }
       const handled = await consumePendingAction();
@@ -50,6 +53,11 @@ function useBoot() {
       if (!(await consumePendingAction())) await refresh('foreground');
     });
     const link = Linking.addEventListener('url', (e) => handleUrl(e.url));
+    // A browser tab can stay open for days: roll the alarm window forward like the native background task does.
+    const roll = isWeb ? setInterval(() => refresh('background'), 30 * 60_000) : null;
+    if (isWeb && typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol === 'https:') {
+      navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+    }
 
     // Settings changes → replan (debounced; taps on chips arrive in bursts).
     let prev = getState().settings;
@@ -64,6 +72,7 @@ function useBoot() {
     return () => {
       sub.remove();
       link.remove();
+      if (roll) clearInterval(roll);
       unsub();
       if (timer) clearTimeout(timer);
     };
@@ -170,31 +179,35 @@ function Shell() {
     <View style={[st.root, { paddingTop: insets.top }]}>
       <Backdrop t={t} />
       <StatusBar style={t.statusBar} />
-      <MotionContext.Provider value={motion}>
-        <Animated.View
-          style={{
-            flex: 1,
-            opacity: enter.interpolate({ inputRange: [0, 0.35, 1], outputRange: [0, 0.9, 1] }),
-            transform: [{ translateX: enter.interpolate({ inputRange: [0, 1], outputRange: [28 * dir.current, 0] }) }],
-          }}
-        >
-          {ready ? <Screen key={tab} tab={tab} /> : null}
-        </Animated.View>
-        <Skeleton trigger={skeleton} />
-      </MotionContext.Provider>
-      <View style={[st.tabs, { paddingBottom: Math.max(insets.bottom, 8), backgroundColor: t.tabBar, borderTopColor: t.border }]}>
-        <View style={st.tabRow} onLayout={(e) => setBarW(e.nativeEvent.layout.width)}>
-          {barW > 0 && <Animated.View style={[st.ind, { backgroundColor: t.accent, transform: [{ translateX: ind }] }]} />}
-          {TABS.map((id) => (
-            <Pressable key={id} onPress={() => go(id)} style={st.tab} hitSlop={4} accessibilityRole="tab" accessibilityState={{ selected: tab === id }}>
-              <Text style={[st.label, { color: tab === id ? t.text : t.sub }]} numberOfLines={1}>
-                {T.tabs[id]}
-              </Text>
-            </Pressable>
-          ))}
+      <View style={st.column}>
+        <MotionContext.Provider value={motion}>
+          <Animated.View
+            style={{
+              flex: 1,
+              opacity: enter.interpolate({ inputRange: [0, 0.35, 1], outputRange: [0, 0.9, 1] }),
+              transform: [{ translateX: enter.interpolate({ inputRange: [0, 1], outputRange: [28 * dir.current, 0] }) }],
+            }}
+          >
+            {ready ? <Screen key={tab} tab={tab} /> : null}
+          </Animated.View>
+          <Skeleton trigger={skeleton} />
+        </MotionContext.Provider>
+        <View style={[st.tabs, { paddingBottom: Math.max(insets.bottom, 8), backgroundColor: t.tabBar, borderTopColor: t.border }]}>
+          <View style={st.tabRow} onLayout={(e) => setBarW(e.nativeEvent.layout.width)}>
+            {barW > 0 && <Animated.View style={[st.ind, { backgroundColor: t.accent, transform: [{ translateX: ind }] }]} />}
+            {TABS.map((id) => (
+              <Pressable key={id} onPress={() => go(id)} style={st.tab} hitSlop={4} accessibilityRole="tab" accessibilityState={{ selected: tab === id }}>
+                <Text style={[st.label, { color: tab === id ? t.text : t.sub }]} numberOfLines={1}>
+                  {T.tabs[id]}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
         </View>
       </View>
+      {isWeb && <WebAlarm />}
       {intro && <Intro onDone={() => setIntro(false)} />}
+      <DialogHost />
     </View>
   );
 }
@@ -209,6 +222,8 @@ export default function App() {
 
 const st = StyleSheet.create({
   root: { flex: 1, backgroundColor: THEMES.dark.bg },
+  // Phone-first layout; in a desktop browser it stays a readable column over the full-width backdrop.
+  column: { flex: 1, width: '100%', maxWidth: isWeb ? 560 : undefined, alignSelf: 'center' },
   tabs: { borderTopWidth: StyleSheet.hairlineWidth },
   tabRow: { flexDirection: 'row', paddingTop: 12 },
   tab: { flex: 1, alignItems: 'center' },

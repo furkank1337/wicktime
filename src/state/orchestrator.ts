@@ -19,7 +19,8 @@ async function caps() {
 function platformCaps(c: Awaited<ReturnType<typeof caps>>): PlatformCaps {
   if (c.platform === 'ios') return { platform: 'ios', alarmKit: c.alarmKitAuthorized, maxNotifications: 64, maxAlarms: 100 };
   if (c.platform === 'android') return { platform: 'android', alarmKit: false, maxNotifications: 400, maxAlarms: 300 };
-  return { platform: 'web', alarmKit: false, maxNotifications: 0, maxAlarms: 0 };
+  // Browser: the in-page scheduler has no OS quota; the plan is rebuilt every 30 min while the tab is open.
+  return { platform: 'web', alarmKit: false, maxNotifications: 500, maxAlarms: 500 };
 }
 
 let running: Promise<void> | null = null;

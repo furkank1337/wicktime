@@ -1,0 +1,105 @@
+name: web
+
+# Builds the browser version (wicktime.today) from the same code as the apps and deploys it to GitHub Pages.
+# Deploying needs Settings → Pages → Source: "GitHub Actions"; until then the site is built and checked only.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'modules/session-bridge/index.ts'
+      - 'modules/session-bridge/web.ts'
+      - 'modules/session-bridge/src/**'
+      - 'public/**'
+      - 'assets/**'
+      - 'index.ts'
+      - 'app.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/web.yml'
+      - '.github/scripts/check_web.py'
+  schedule:
+    - cron: '10 22 * * *' # after the calendar pipeline (21:40 UTC): ship the newest calendar
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      deploy: ${{ steps.pages.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Tests + typecheck
+        run: npm test && npm run typecheck
+
+      - name: Refresh embedded calendar
+        run: |
+          curl -fsSL https://furkank1337.github.io/seans-calendar/calendar.json -o /tmp/cal.json || exit 0
+          python3 - <<'PY'
+          import json, time, shutil
+          def end(p):
+              ev = json.load(open(p))['events']
+              return max([e['t'] for e in ev if e['impact'] == 'high'] or [0]), len([e for e in ev if e['t'] > time.time() and e['impact'] == 'high'])
+          new_end, new_hi = end('/tmp/cal.json')
+          old_end, _ = end('src/data/calendar.seed.json')
+          if new_hi >= 10 and new_end >= old_end:
+              shutil.copy('/tmp/cal.json', 'src/data/calendar.seed.json'); print('embedded calendar updated', new_end, new_hi)
+          else:
+              print('published calendar not used', new_end, new_hi, old_end)
+          PY
+
+      - name: Export web app
+        env:
+          CI: '1'
+          EXPO_NO_TELEMETRY: '1'
+        run: npx expo export --platform web --output-dir dist-web
+
+      - name: Stamp service worker cache
+        run: sed -i "s/__BUILD__/${GITHUB_SHA::12}-${GITHUB_RUN_ID}/" dist-web/sw.js
+
+      - name: Check site
+        run: python3 .github/scripts/check_web.py dist-web
+
+      - name: Pages set to GitHub Actions?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null)" = "workflow" ]; then
+            echo deploy=true >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GitHub Pages is not set to 'GitHub Actions' (Settings → Pages → Source). The site was built and checked but not deployed."
+            echo deploy=false >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.pages.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist-web
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

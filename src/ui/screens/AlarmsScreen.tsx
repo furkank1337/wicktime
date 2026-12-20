@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
-import { Bridge, hasNative, type SoundInfo } from '../../../modules/session-bridge';
+import { Bridge, hasNative, isWeb, type SoundInfo } from '../../../modules/session-bridge';
 import { KILLZONES, SESSIONS, fmtTime, type NewsFilter } from '../../engine';
 import { setState, updateSettings, useStore } from '../../state/store';
 import { muteToday, refresh, testAlarm, unmute } from '../../state/orchestrator';
@@ -9,6 +9,7 @@ import { useT } from '../../i18n';
 import { Button, Card, Chip, H, OffsetChips, Sub, TimeStepper, ToggleRow } from '../components';
 import { useTheme } from '../theme';
 import { Icon } from '../Icon';
+import { showDialog } from '../dialog';
 
 export function AlarmsScreen() {
   const T = useT();
@@ -51,12 +52,12 @@ export function AlarmsScreen() {
       await loadSounds();
       set((al) => ({ ...al, sound: info.id }));
     } catch (e) {
-      Alert.alert(A.addFail, e instanceof Error ? e.message : String(e));
+      showDialog(A.addFail, e instanceof Error ? e.message : String(e));
     }
   };
 
   const removeSound = (snd: SoundInfo) =>
-    Alert.alert(A.delTitle, A.delBody(snd.name), [
+    showDialog(A.delTitle, A.delBody(snd.name), [
       { text: A.cancel, style: 'cancel' },
       {
         text: A.del,
@@ -80,7 +81,7 @@ export function AlarmsScreen() {
         <Button label={A.test}
           onPress={async () => {
             await testAlarm();
-            Alert.alert(A.testSetTitle, A.testSetBody);
+            showDialog(A.testSetTitle, isWeb ? A.testSetBodyWeb : A.testSetBody);
           }} />
         {lastPlan && (
           <Sub style={{ marginTop: 8 }}>
@@ -91,8 +92,13 @@ export function AlarmsScreen() {
 
       <Card i={1}>
         <H>{A.perms}</H>
-        {!hasNative && <Sub style={{ color: C.warn }}>{A.expoGo}</Sub>}
-        <Perm label={A.notifications} ok={caps?.notifications === 'granted'} onFix={() => (caps?.notifications === 'denied' ? Bridge.openSettings('notifications') : Bridge.requestPermissions().then((c) => { setState({ caps: c }); refresh('settings'); }))} />
+        {isWeb ? <Sub>{A.webNote}</Sub> : !hasNative && <Sub style={{ color: C.warn }}>{A.expoGo}</Sub>}
+        <Perm
+          label={A.notifications}
+          ok={caps?.notifications === 'granted'}
+          hint={isWeb && caps?.notifications === 'denied' ? A.webDenied : undefined}
+          onFix={() => (caps?.notifications === 'denied' && !isWeb ? Bridge.openSettings('notifications') : Bridge.requestPermissions().then((c) => { setState({ caps: c }); refresh('settings'); }))}
+        />
         {caps?.platform === 'ios' && (
           <Perm
             label={caps.alarmKit ? A.alarmKit : A.alarmKitNa}
@@ -108,7 +114,7 @@ export function AlarmsScreen() {
       </Card>
 
       <Card i={2}>
-        <H right={<Pressable onPress={addSound}><Text style={{ color: C.accent, fontWeight: '700' }}>{A.addSound}</Text></Pressable>}>{A.sound}</H>
+        <H right={isWeb ? undefined : <Pressable onPress={addSound}><Text style={{ color: C.accent, fontWeight: '700' }}>{A.addSound}</Text></Pressable>}>{A.sound}</H>
         {sounds.map((snd) => (
           <Pressable key={snd.id} onPress={() => set((a) => ({ ...a, sound: snd.id }))} onLongPress={() => !snd.builtin && removeSound(snd)} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 9 }}>
             <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: s.alarms.sound === snd.id ? C.accent : C.dim, alignItems: 'center', justifyContent: 'center' }}>
@@ -126,7 +132,7 @@ export function AlarmsScreen() {
             </Pressable>
           </Pressable>
         ))}
-        <Sub style={{ marginTop: 4 }}>{A.soundHint}</Sub>
+        <Sub style={{ marginTop: 4 }}>{isWeb ? A.soundHintWeb : A.soundHint}</Sub>
       </Card>
 
       <Card i={3}>
@@ -192,7 +198,7 @@ export function AlarmsScreen() {
         )}
         <ToggleRow label={A.dst} hint={A.dstHint} value={s.dstNotice} onChange={(v) => updateSettings((x) => ({ ...x, dstNotice: v }))} />
         <ToggleRow label={A.conflict} hint={A.conflictHint} value={s.conflictWarn} onChange={(v) => updateSettings((x) => ({ ...x, conflictWarn: v }))} />
-        <ToggleRow label={caps?.platform === 'android' ? A.liveAndroid : A.liveIos} hint={A.liveHint} value={s.liveActivity} onChange={(v) => updateSettings((x) => ({ ...x, liveActivity: v }))} />
+        {!isWeb && <ToggleRow label={caps?.platform === 'android' ? A.liveAndroid : A.liveIos} hint={A.liveHint} value={s.liveActivity} onChange={(v) => updateSettings((x) => ({ ...x, liveActivity: v }))} />}
       </Card>
     </ScrollView>
   );
