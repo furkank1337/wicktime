@@ -1,7 +1,7 @@
 name: android
 
 # Tests on every push / PR. Signed release (APK for direct install + AAB for Google Play) on main.
-# A v* tag (equal to app.json version) also creates the GitHub Release with the APK and checksums.
+# A v* tag (equal to app.json version), or a manual run with "publish", creates the GitHub Release.
 # Signing key comes from repository secrets and never touches the repo:
 #   WICKTIME_UPLOAD_KEYSTORE_B64       base64 of the PKCS12 upload keystore (alias "upload")
 #   WICKTIME_UPLOAD_KEYSTORE_PASSWORD  its password
@@ -14,6 +14,11 @@ on:
     paths-ignore: ['**.md', 'docs/**', 'pipeline/**', 'scripts/**']
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Create GitHub Release v<app.json version> from this build'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -196,7 +201,7 @@ jobs:
   # Tag v* → GitHub Release with the signed APK, SHA256SUMS and the CHANGELOG section of that version.
   publish:
     needs: release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -210,11 +215,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="${GITHUB_REF_NAME}"; v=$(node -p "require('./app.json').expo.version")
-          [ "$tag" = "v$v" ] || { echo "::error::tag $tag does not match app.json version $v"; exit 1; }
+          v=$(node -p "require('./app.json').expo.version")
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            tag="$GITHUB_REF_NAME"; target=()
+            [ "$tag" = "v$v" ] || { echo "::error::tag $tag does not match app.json version $v"; exit 1; }
+          else
+            tag="v$v"; target=(--target "$GITHUB_SHA")   # gh creates the tag on the built commit
+            if gh release view "$tag" >/dev/null 2>&1; then echo "::error::release $tag already exists – bump the version"; exit 1; fi
+          fi
           apk=$(ls out/*.apk); signer=$(sed -n 's/^signer-sha256 //p' out/SHA256SUMS)
           cp "$apk" "out/wicktime-${v}.apk"
-          ( cd out && sha256sum "wicktime-${v}.apk" > checksums.txt && grep -vE '\.(apk|aab)$' SHA256SUMS | grep -v '^signer' >> checksums.txt && echo "signer-sha256 ${signer}" >> checksums.txt && mv checksums.txt SHA256SUMS )
+          ( cd out && sha256sum "wicktime-${v}.apk" > checksums.txt && { grep -vE '\.(apk|aab)$' SHA256SUMS | grep -v '^signer' || true; } >> checksums.txt && echo "signer-sha256 ${signer}" >> checksums.txt && mv checksums.txt SHA256SUMS )
           {
             awk -v h="## v${v}" '$0 ~ "^## " { if (f) exit; if (index($0, h) == 1) { f = 1; next } } f' CHANGELOG.md
             echo
@@ -230,4 +241,4 @@ jobs:
             echo '```'
           } > notes.md
           cat notes.md
-          gh release create "$tag" "out/wicktime-${v}.apk" out/SHA256SUMS --title "Wicktime ${tag}" --notes-file notes.md --verify-tag
+          gh release create "$tag" "out/wicktime-${v}.apk" out/SHA256SUMS --title "Wicktime ${tag}" --notes-file notes.md "${target[@]}"

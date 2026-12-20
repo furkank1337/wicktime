@@ -217,7 +217,7 @@ The app needs a development build; it does not run in Expo Go (native module, wi
 2. on `main`, builds the release **APK** (direct install) and **AAB** (Google Play) signed with the Trader Post upload key, taken from two repository secrets (`WICKTIME_UPLOAD_KEYSTORE_B64`, `WICKTIME_UPLOAD_KEYSTORE_PASSWORD`);
 3. verifies the signature and fails if the signer is the public template debug key or if the APK and AAB signers differ;
 4. publishes the latest build to the [`builds`](https://github.com/furkank1337/wicktime/tree/builds) branch with `SHA256SUMS`;
-5. on a `v*` tag, creates the GitHub Release with the APK and checksums.
+5. on a `v*` tag, or a manual run with **publish**, creates the GitHub Release `v<version>` with the APK and checksums.
 
 A release build without the key stops with an error; it never falls back to the template's debug key.
 
@@ -422,7 +422,7 @@ Uygulama development build gerektirir; Expo Go'da çalışmaz (native modül, wi
 2. `main` dalında doğrudan kurulum için **APK** ve Google Play için **AAB** derler; ikisi de iki repo secret'ından (`WICKTIME_UPLOAD_KEYSTORE_B64`, `WICKTIME_UPLOAD_KEYSTORE_PASSWORD`) alınan Trader Post yükleme anahtarıyla imzalanır;
 3. imzayı doğrular; imzalayan herkese açık şablon anahtarıysa ya da APK ve AAB farklı anahtarla imzalanmışsa başarısız olur;
 4. son derlemeyi `SHA256SUMS` ile [`builds`](https://github.com/furkank1337/wicktime/tree/builds) dalına koyar;
-5. `v*` etiketinde APK ve özetlerle GitHub Release oluşturur.
+5. `v*` etiketinde ya da **publish** seçilerek elle başlatılan çalıştırmada APK ve özetlerle `v<sürüm>` GitHub Release'ini oluşturur.
 
 Anahtar olmadan release derlemesi hata verip durur; şablonun test anahtarına asla geri dönmez.
 
