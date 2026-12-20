@@ -1,6 +1,7 @@
 {
   "name": "wicktime",
   "version": "1.4.0",
+  "license": "MPL-2.0",
   "main": "index.ts",
   "dependencies": {
     "@bacons/apple-targets": "^5.0.0",

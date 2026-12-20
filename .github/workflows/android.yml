@@ -1,6 +1,7 @@
 name: android
 
 # Tests on every push / PR. Signed release (APK for direct install + AAB for Google Play) on main.
+# A v* tag (equal to app.json version) also creates the GitHub Release with the APK and checksums.
 # Signing key comes from repository secrets and never touches the repo:
 #   WICKTIME_UPLOAD_KEYSTORE_B64       base64 of the PKCS12 upload keystore (alias "upload")
 #   WICKTIME_UPLOAD_KEYSTORE_PASSWORD  its password
@@ -9,7 +10,8 @@ name: android
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'pipeline/**', 'scripts/**']
+    tags: ['v*']
+    paths-ignore: ['**.md', 'docs/**', 'pipeline/**', 'scripts/**']
   pull_request:
   workflow_dispatch:
 
@@ -190,3 +192,42 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -qm "smoke ${sha}"
           git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-smoke
+
+  # Tag v* → GitHub Release with the signed APK, SHA256SUMS and the CHANGELOG section of that version.
+  publish:
+    needs: release
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: wicktime-release
+          path: out
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"; v=$(node -p "require('./app.json').expo.version")
+          [ "$tag" = "v$v" ] || { echo "::error::tag $tag does not match app.json version $v"; exit 1; }
+          apk=$(ls out/*.apk); signer=$(sed -n 's/^signer-sha256 //p' out/SHA256SUMS)
+          cp "$apk" "out/wicktime-${v}.apk"
+          ( cd out && sha256sum "wicktime-${v}.apk" > checksums.txt && grep -vE '\.(apk|aab)$' SHA256SUMS | grep -v '^signer' >> checksums.txt && echo "signer-sha256 ${signer}" >> checksums.txt && mv checksums.txt SHA256SUMS )
+          {
+            awk -v h="## v${v}" '$0 ~ "^## " { if (f) exit; if (index($0, h) == 1) { f = 1; next } } f' CHANGELOG.md
+            echo
+            echo "### Install / Kurulum"
+            echo "Android 7.0+. Download \`wicktime-${v}.apk\` and open it. Uninstall builds older than v1.4.0 first (different signing key)."
+            echo "Android 7.0+. \`wicktime-${v}.apk\` dosyasını indirip aç. v1.4.0'dan eski derlemeleri önce kaldır (farklı imza anahtarı)."
+            echo
+            echo "### Verify / Doğrula"
+            echo '```'
+            echo "sha256sum wicktime-${v}.apk        # see SHA256SUMS"
+            echo "apksigner verify --print-certs wicktime-${v}.apk"
+            echo "# signer SHA-256: ${signer}  (CN=Trader Post)"
+            echo '```'
+          } > notes.md
+          cat notes.md
+          gh release create "$tag" "out/wicktime-${v}.apk" out/SHA256SUMS --title "Wicktime ${tag}" --notes-file notes.md --verify-tag
