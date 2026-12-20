@@ -1,0 +1,217 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, AppState, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Bridge } from '../modules/session-bridge';
+import { getState, hydrate, setState, subscribe, useStore } from './state/store';
+import { consumePendingAction, muteToday, refresh } from './state/orchestrator';
+import { registerBackgroundRefresh } from './state/background';
+import { useT } from './i18n';
+import { TodayScreen } from './ui/screens/TodayScreen';
+import { CalendarScreen } from './ui/screens/CalendarScreen';
+import { WeekScreen } from './ui/screens/WeekScreen';
+import { AlarmsScreen } from './ui/screens/AlarmsScreen';
+import { SettingsScreen } from './ui/screens/SettingsScreen';
+import { Intro, INTRO_CONTENT_DELAY } from './ui/Intro';
+import { EASE_OUT, MotionContext, Skeleton, isReduceMotion } from './ui/motion';
+import { THEMES, useTheme, type Theme } from './ui/theme';
+
+type Tab = 'today' | 'calendar' | 'week' | 'alarms' | 'settings';
+const TABS: Tab[] = ['today', 'calendar', 'week', 'alarms', 'settings'];
+const IND_W = 28;
+
+async function handleUrl(url: string | null) {
+  if (!url) return;
+  if (url.includes('mute-today')) {
+    Bridge.consumePendingAction(); // the iOS control also left a note – don't mute twice
+    await muteToday();
+  }
+}
+
+function useBoot() {
+  useEffect(() => {
+    hydrate();
+    (async () => {
+      const first = !getState().settings.onboarded;
+      if (first) {
+        const c = await Bridge.requestPermissions();
+        setState({ caps: c, settings: { ...getState().settings, onboarded: true } });
+      }
+      const handled = await consumePendingAction();
+      const initial = await Linking.getInitialURL();
+      if (initial) await handleUrl(initial);
+      if (!handled && !initial) await refresh('launch');
+      registerBackgroundRefresh();
+    })();
+
+    const sub = AppState.addEventListener('change', async (st) => {
+      if (st !== 'active') return;
+      if (!(await consumePendingAction())) await refresh('foreground');
+    });
+    const link = Linking.addEventListener('url', (e) => handleUrl(e.url));
+
+    // Settings changes → replan (debounced; taps on chips arrive in bursts).
+    let prev = getState().settings;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const unsub = subscribe(() => {
+      const cur = getState().settings;
+      if (cur === prev) return;
+      prev = cur;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => refresh('settings'), 700);
+    });
+    return () => {
+      sub.remove();
+      link.remove();
+      unsub();
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+}
+
+/** Gradient-mesh background; on a theme change the previous mesh dissolves over the new one. */
+function Backdrop({ t }: { t: Theme }) {
+  const [prev, setPrev] = useState<Theme | null>(null);
+  const last = useRef(t);
+  const fade = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (last.current.id === t.id) return;
+    const old = last.current;
+    last.current = t;
+    if (isReduceMotion()) return;
+    setPrev(old);
+    fade.setValue(1);
+    Animated.timing(fade, { toValue: 0, duration: 520, easing: EASE_OUT, useNativeDriver: true }).start(({ finished }) => finished && setPrev(null));
+    SystemUI.setBackgroundColorAsync(t.bg).catch(() => undefined);
+  }, [t, fade]);
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(t.bg).catch(() => undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <>
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: t.bg }]} />
+      <Image source={t.mesh} style={StyleSheet.absoluteFill} resizeMode="cover" />
+      {prev && (
+        <Animated.View style={[StyleSheet.absoluteFill, { opacity: fade }]} pointerEvents="none">
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: prev.bg }]} />
+          <Image source={prev.mesh} style={StyleSheet.absoluteFill} resizeMode="cover" />
+        </Animated.View>
+      )}
+    </>
+  );
+}
+
+function Screen({ tab }: { tab: Tab }) {
+  switch (tab) {
+    case 'today':
+      return <TodayScreen />;
+    case 'calendar':
+      return <CalendarScreen />;
+    case 'week':
+      return <WeekScreen />;
+    case 'alarms':
+      return <AlarmsScreen />;
+    default:
+      return <SettingsScreen />;
+  }
+}
+
+function Shell() {
+  useBoot();
+  const insets = useSafeAreaInsets();
+  const ready = useStore((s) => s.ready);
+  const theme = useStore((s) => s.settings.theme);
+  const lang = useStore((s) => s.settings.language);
+  const t = useTheme();
+  const T = useT();
+  const [tab, setTab] = useState<Tab>('today');
+  const [intro, setIntro] = useState(true);
+  const [skeleton, setSkeleton] = useState(false);
+  const [motion, setMotion] = useState({ baseDelay: isReduceMotion() ? 0 : INTRO_CONTENT_DELAY, epoch: 0 });
+
+  // Screen enter: slide from the side we're moving towards (glass dashboard reference).
+  const enter = useRef(new Animated.Value(1)).current;
+  const dir = useRef(1);
+  const [barW, setBarW] = useState(0);
+  const ind = useRef(new Animated.Value(0)).current;
+  const idx = TABS.indexOf(tab);
+
+  useEffect(() => {
+    if (barW <= 0) return;
+    const x = (barW / TABS.length) * idx + (barW / TABS.length - IND_W) / 2;
+    if (isReduceMotion()) ind.setValue(x);
+    else Animated.spring(ind, { toValue: x, damping: 18, stiffness: 190, mass: 0.8, useNativeDriver: true }).start();
+  }, [idx, barW, ind]);
+
+  // Theme / language change: replay entrances so the new look "settles in" instead of snapping.
+  const firstLook = useRef(true);
+  useEffect(() => {
+    if (firstLook.current) {
+      firstLook.current = false;
+      return;
+    }
+    setMotion((m) => ({ baseDelay: 60, epoch: m.epoch + 1 }));
+  }, [theme, lang]);
+
+  const go = (next: Tab) => {
+    if (next === tab) return;
+    dir.current = TABS.indexOf(next) > idx ? 1 : -1;
+    setTab(next);
+    if (isReduceMotion()) return;
+    setMotion((m) => ({ baseDelay: 140, epoch: m.epoch + 1 }));
+    setSkeleton(true);
+    enter.setValue(0);
+    Animated.timing(enter, { toValue: 1, duration: 380, easing: EASE_OUT, useNativeDriver: true }).start(() => setSkeleton(false));
+  };
+
+  return (
+    <View style={[st.root, { paddingTop: insets.top }]}>
+      <Backdrop t={t} />
+      <StatusBar style={t.statusBar} />
+      <MotionContext.Provider value={motion}>
+        <Animated.View
+          style={{
+            flex: 1,
+            opacity: enter.interpolate({ inputRange: [0, 0.35, 1], outputRange: [0, 0.9, 1] }),
+            transform: [{ translateX: enter.interpolate({ inputRange: [0, 1], outputRange: [28 * dir.current, 0] }) }],
+          }}
+        >
+          {ready ? <Screen key={tab} tab={tab} /> : null}
+        </Animated.View>
+        <Skeleton visible={skeleton} />
+      </MotionContext.Provider>
+      <View style={[st.tabs, { paddingBottom: Math.max(insets.bottom, 8), backgroundColor: t.tabBar, borderTopColor: t.border }]}>
+        <View style={st.tabRow} onLayout={(e) => setBarW(e.nativeEvent.layout.width)}>
+          {barW > 0 && <Animated.View style={[st.ind, { backgroundColor: t.accent, transform: [{ translateX: ind }] }]} />}
+          {TABS.map((id) => (
+            <Pressable key={id} onPress={() => go(id)} style={st.tab} hitSlop={4} accessibilityRole="tab" accessibilityState={{ selected: tab === id }}>
+              <Text style={[st.label, { color: tab === id ? t.text : t.sub }]} numberOfLines={1}>
+                {T.tabs[id]}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      </View>
+      {intro && <Intro onDone={() => setIntro(false)} />}
+    </View>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <Shell />
+    </SafeAreaProvider>
+  );
+}
+
+const st = StyleSheet.create({
+  root: { flex: 1, backgroundColor: THEMES.dark.bg },
+  tabs: { borderTopWidth: StyleSheet.hairlineWidth },
+  tabRow: { flexDirection: 'row', paddingTop: 12 },
+  tab: { flex: 1, alignItems: 'center' },
+  ind: { position: 'absolute', top: 0, left: 0, width: IND_W, height: 3, borderRadius: 2 },
+  label: { fontSize: 13, fontWeight: '700', paddingBottom: 4 },
+});

@@ -1,0 +1,46 @@
+{
+  "_comment": "Central-bank decision days that are not available as machine-readable feeds. Update once a year (or when a bank revises its calendar). Sources: federalreserve.gov press release 2026-11-12 (revised 2027 schedule, Oct 26-27 has no policy decision), ecb.europa.eu Governing Council calendar, bankofengland.co.uk MPC dates 2027, boj.or.jp MPM schedule 2027. BoJ has no fixed announcement time -> approx.",
+  "series": [
+    {
+      "key": "fomc",
+      "ccy": "USD",
+      "name": "FOMC Faiz Kararı",
+      "impact": "high",
+      "zone": "America/New_York",
+      "time": "14:00",
+      "src": "federalreserve.gov",
+      "dates": ["2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-11-17", "2028-01-26"]
+    },
+    {
+      "key": "ecb",
+      "ccy": "EUR",
+      "name": "ECB Faiz Kararı",
+      "impact": "high",
+      "zone": "Europe/Berlin",
+      "time": "14:15",
+      "src": "ecb.europa.eu",
+      "dates": ["2027-02-04", "2027-03-18", "2027-04-29", "2027-06-10", "2027-07-22", "2027-09-09", "2027-10-28", "2027-12-16"]
+    },
+    {
+      "key": "boe",
+      "ccy": "GBP",
+      "name": "BoE Faiz Kararı",
+      "impact": "high",
+      "zone": "Europe/London",
+      "time": "12:00",
+      "src": "bankofengland.co.uk",
+      "dates": ["2027-02-04", "2027-03-18", "2027-04-29", "2027-06-17", "2027-07-29", "2027-09-16", "2027-11-04", "2027-12-16"]
+    },
+    {
+      "key": "boj",
+      "ccy": "JPY",
+      "name": "BoJ Faiz Kararı",
+      "impact": "high",
+      "zone": "Asia/Tokyo",
+      "time": "12:00",
+      "approx": true,
+      "src": "boj.or.jp",
+      "dates": ["2027-01-22", "2027-03-18", "2027-04-28", "2027-06-11", "2027-07-22", "2027-09-22", "2027-10-29", "2027-12-17"]
+    }
+  ]
+}

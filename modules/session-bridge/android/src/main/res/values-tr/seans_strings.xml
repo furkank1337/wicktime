@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="seans_widget_name">Wicktime</string>
+  <string name="seans_widget_desc">Aktif seans, geri sayım ve 24 saatlik seans barı</string>
+  <string name="seans_tile_mute">Bugünü sustur</string>
+  <string name="seans_tile_muted">Bugün sessiz</string>
+  <string name="seans_channel_alarm">Seans alarmları</string>
+  <string name="seans_channel_info">Bilgilendirme</string>
+  <string name="seans_channel_live">Canlı geri sayım</string>
+  <string name="seans_stop">Durdur</string>
+</resources>

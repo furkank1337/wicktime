@@ -1,0 +1,35 @@
+{
+  "name": "wicktime",
+  "version": "1.4.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@bacons/apple-targets": "^5.0.0",
+    "expo": "~58.1.4",
+    "expo-background-task": "~58.0.15",
+    "expo-build-properties": "~58.0.12",
+    "expo-document-picker": "~58.0.5",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "expo-task-manager": "~58.0.16",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "~19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test",
+    "test": "TZ=Europe/Istanbul tsx --test test/*.test.ts && python3 -m unittest pipeline/test_build_calendar.py",
+    "calendar:seed": "python3 pipeline/build_calendar.py --offline --out src/data/calendar.seed.json",
+    "sounds": "python3 scripts/gen_sounds.py",
+    "prebuild": "expo prebuild --clean"
+  },
+  "private": true
+}

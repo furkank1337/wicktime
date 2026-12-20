@@ -1,0 +1,82 @@
+name: security-dynamic
+
+# Dynamic OWASP MASVS checks on the latest signed APK from the 'builds' branch. Manual only.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'test script in .github/scripts'
+        default: security.sh
+
+permissions:
+  contents: write
+
+jobs:
+  masvs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Latest signed APK
+        run: |
+          git fetch --depth=1 origin builds
+          f=$(git ls-tree --name-only origin/builds | grep '\.apk$' | head -1)
+          git show "origin/builds:$f" > app.apk
+          echo "APK: $f"; sha256sum app.apk
+
+      - name: Test APKs (public template key / unrelated key)
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund >/dev/null
+          mkdir -p /tmp/tpl && tar xzf node_modules/expo/template.tgz -C /tmp/tpl
+          KS=$(find /tmp/tpl -name debug.keystore | head -1); echo "template keystore: $KS"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1); echo "build-tools: $BT"
+          mkdir -p /tmp/m/assets && echo "added by security test" > /tmp/m/assets/TAMPERED.txt
+          cp app.apk /tmp/t.apk && (cd /tmp/m && zip -q /tmp/t.apk assets/TAMPERED.txt)
+          "$BT/zipalign" -p -f 4 /tmp/t.apk /tmp/t-al.apk
+          "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out tampered.apk /tmp/t-al.apk
+          keytool -genkeypair -keystore /tmp/other.jks -storepass otherpass -keypass otherpass -alias other -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Other" >/dev/null 2>&1
+          "$BT/apksigner" sign --ks /tmp/other.jks --ks-pass pass:otherpass --key-pass pass:otherpass --ks-key-alias other --out otherkey.apk /tmp/t-al.apk
+          "$BT/apksigner" verify --print-certs app.apk | head -4
+          "$BT/apksigner" verify --print-certs tampered.apk | head -4
+
+      - name: Logging proxy
+        run: |
+          mkdir -p sec
+          nohup python3 .github/scripts/netlog_proxy.py sec/proxy.log > /dev/null 2>&1 &
+          sleep 1
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Emulator tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -http-proxy http://127.0.0.1:8888
+          script: bash .github/scripts/${{ inputs.script || 'security.sh' }}
+
+      - name: Reverse DNS of destinations
+        if: always()
+        run: |
+          for ip in $(grep -oE "DST=[^ ]+" sec/dst.txt 2>/dev/null | cut -d= -f2 | sort -u); do echo "$ip $(getent hosts $ip | awk '{print $2}')"; done | tee sec/rdns.txt || true
+      - name: Publish to security branch
+        if: always()
+        run: |
+          cp sec/proxy.log sec/proxy_all.log 2>/dev/null || true
+          rm -rf /tmp/secbr && mkdir -p /tmp/secbr && cp -r sec/. /tmp/secbr/
+          cd /tmp/secbr
+          git init -q -b ci-security
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "security ${GITHUB_SHA::7}"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-security

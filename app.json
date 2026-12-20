@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "Wicktime",
+    "slug": "wicktime",
+    "scheme": "wicktime",
+    "version": "1.4.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B1220",
+    "ios": {
+      "bundleIdentifier": "net.fksec.wicktime",
+      "supportsTablet": false,
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.net.fksec.wicktime"
+        ],
+        "com.apple.developer.usernotifications.time-sensitive": true
+      },
+      "infoPlist": {
+        "WicktimeAppGroup": "group.net.fksec.wicktime",
+        "NSSupportsLiveActivities": true,
+        "NSAlarmKitUsageDescription": "Wicktime uses alarms so session, killzone and news alerts ring even in Silent mode and Focus.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "buildNumber": "6"
+    },
+    "android": {
+      "package": "net.fksec.wicktime",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B1220",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 6,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "@bacons/apple-targets",
+      "expo-background-task",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "# WorkManager (expo-background-task) creates its Room database reflectively; R8 must keep the generated constructor.\n-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }\n# Wicktime native bridge: receivers/services/widget are referenced from the manifest and by name from JS.\n-keep class net.fksec.wicktime.bridge.** { *; }"
+          }
+        }
+      ],
+      "./plugins/withoutEmojiCompat",
+      "./plugins/withReleaseSigning"
+    ]
+  }
+}
