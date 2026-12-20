@@ -1,0 +1,249 @@
+18:18:56 CONNECT 10.0.2.3:853
+18:18:57 CONNECT 142.251.147.7:443
+18:18:57 CONNECT 142.251.155.120:443
+18:18:57 GET http://connectivitycheck.gstatic.com
+18:18:57 CONNECT 142.251.155.119:443
+18:18:58 CONNECT 172.217.113.4:443
+18:18:58 CONNECT 172.217.112.4:443
+18:18:59 CONNECT 142.251.155.120:443
+18:18:59 CONNECT [2001:4860:482a:7700::]:443
+  fail [Errno -2] Name or service not known
+18:18:59 CONNECT [2001:4860:4829:7700::]:443
+  fail [Errno -2] Name or service not known
+18:18:59 CONNECT [2001:4860:482b:7700::]:443
+  fail [Errno -2] Name or service not known
+18:18:59 CONNECT [2001:4860:4828:7700::]:443
+  fail [Errno -2] Name or service not known
+18:18:59 CONNECT [2001:4860:482d:7700::]:443
+  fail [Errno -2] Name or service not known
+18:18:59 CONNECT [2001:4860:4827:7700::]:443
+  fail [Errno -2] Name or service not known
+18:18:59 CONNECT [2001:4860:482c:7700::]:443
+  fail [Errno -2] Name or service not known
+18:18:59 CONNECT [2001:4860:4826:7700::]:443
+  fail [Errno -2] Name or service not known
+18:18:59 CONNECT 142.251.151.119:443
+18:19:00 CONNECT 172.217.118.4:443
+18:19:01 CONNECT 172.217.115.4:443
+18:19:01 CONNECT 172.217.115.4:443
+18:19:01 CONNECT 34.144.170.27:443
+18:19:01 CONNECT 142.251.16.188:5228
+18:19:01 CONNECT 172.217.112.4:443
+18:19:02 CONNECT 172.217.112.4:443
+18:19:02 CONNECT 172.253.63.138:443
+18:19:03 CONNECT [2001:4860:4847:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:03 CONNECT [2001:4860:4844:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:03 CONNECT [2001:4860:4843:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:03 CONNECT [2001:4860:4845:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:03 CONNECT 172.217.112.4:443
+18:19:03 CONNECT [2001:4860:4842:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:03 CONNECT [2001:4860:4840:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:04 CONNECT [2001:4860:4846:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:04 CONNECT [2001:4860:4841:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:04 CONNECT 172.217.115.4:443
+18:19:04 CONNECT 127.0.0.53:853
+  fail [Errno 111] Connect call failed ('127.0.0.53', 853)
+18:19:04 GET http://connectivitycheck.gstatic.com
+18:19:04 CONNECT 142.251.154.119:443
+18:19:04 CONNECT 127.0.0.53:853
+  fail [Errno 111] Connect call failed ('127.0.0.53', 853)
+18:19:06 CONNECT 172.217.112.4:443
+18:19:08 CONNECT 142.251.154.155:443
+18:19:09 CONNECT [2001:4860:4827:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4828:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4829:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4826:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:482c:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:482d:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:482a:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:482b:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT 142.251.155.120:443
+18:19:09 CONNECT [2001:4860:4847:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4844:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4843:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4845:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4842:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4840:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4846:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT [2001:4860:4841:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:09 CONNECT 172.217.115.4:443
+18:19:10 CONNECT 172.217.113.4:443
+18:19:11 CONNECT 172.253.63.138:443
+18:19:11 CONNECT [2607:f8b0:4004:c23::5e]:443
+  fail [Errno -2] Name or service not known
+18:19:11 CONNECT 192.178.155.94:443
+18:19:11 CONNECT 172.217.115.4:443
+18:19:12 CONNECT 172.217.115.4:443
+18:19:13 CONNECT 172.217.118.4:443
+18:19:13 CONNECT 172.217.113.4:443
+18:19:14 CONNECT 192.178.155.138:443
+18:19:14 CONNECT 173.194.45.138:443
+18:19:14 CONNECT 34.104.35.123:443
+18:19:15 CONNECT [2001:4860:4843:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT 172.217.118.4:443
+18:19:15 CONNECT [2001:4860:4840:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:4846:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:4845:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:4842:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:4841:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:4844:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:4847:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT 172.217.115.4:443
+18:19:15 CONNECT [2001:4860:4827:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:4828:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:4829:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:4826:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:482c:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:482d:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:482a:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT [2001:4860:482b:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:15 CONNECT 142.251.155.120:443
+18:19:17 CONNECT 172.217.118.4:443
+18:19:23 CONNECT [2001:4860:4827:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4828:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4829:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4826:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:482c:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:482d:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:482a:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:482b:7800::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT 142.251.155.120:443
+18:19:23 CONNECT [2001:4860:4830:700::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4831:700::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4825:700::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4821:700::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4823:700::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4820:700::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4824:700::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT [2001:4860:4822:700::]:443
+  fail [Errno -2] Name or service not known
+18:19:23 CONNECT 142.251.147.7:443
+18:19:24 CONNECT 142.251.155.120:443
+18:19:24 CONNECT 142.251.155.120:443
+18:19:24 CONNECT 142.251.155.120:443
+18:19:24 CONNECT 142.251.155.120:443
+18:19:24 CONNECT 142.251.155.120:443
+18:19:24 CONNECT 142.251.155.120:443
+18:19:24 CONNECT 142.251.155.120:443
+18:19:25 CONNECT 142.251.155.120:443
+18:19:25 CONNECT 142.251.147.7:443
+18:19:25 CONNECT 142.251.155.120:443
+18:19:25 CONNECT 142.251.155.120:443
+18:19:25 GET http://connectivitycheck.gstatic.com
+18:19:25 CONNECT 142.251.156.119:443
+18:19:25 CONNECT 142.251.155.120:443
+18:19:26 CONNECT 142.251.155.120:443
+18:19:26 CONNECT 142.251.147.7:443
+18:19:27 CONNECT [2001:4860:4826:800::]:443
+  fail [Errno -2] Name or service not known
+18:19:27 CONNECT [2001:4860:482a:800::]:443
+  fail [Errno -2] Name or service not known
+18:19:27 CONNECT [2001:4860:4829:800::]:443
+  fail [Errno -2] Name or service not known
+18:19:27 CONNECT [2001:4860:482c:800::]:443
+  fail [Errno -2] Name or service not known
+18:19:27 CONNECT [2001:4860:482b:800::]:443
+  fail [Errno -2] Name or service not known
+18:19:27 CONNECT [2001:4860:4828:800::]:443
+  fail [Errno -2] Name or service not known
+18:19:27 CONNECT [2001:4860:482d:800::]:443
+  fail [Errno -2] Name or service not known
+18:19:27 CONNECT [2001:4860:4827:800::]:443
+  fail [Errno -2] Name or service not known
+18:19:27 CONNECT 142.251.154.8:443
+18:19:28 CONNECT 142.251.155.120:443
+18:19:29 CONNECT 172.217.115.4:7
+18:19:30 CONNECT [2001:4860:4842:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:30 CONNECT [2001:4860:4840:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:30 CONNECT [2001:4860:4843:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:30 CONNECT [2001:4860:4844:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:30 CONNECT [2001:4860:4846:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:30 CONNECT [2001:4860:4845:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:30 CONNECT [2001:4860:4841:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:30 CONNECT [2001:4860:4847:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:30 CONNECT 172.217.117.4:443
+18:19:34 CONNECT 216.239.36.155:443
+18:19:34 CONNECT [2001:4860:4840:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:34 CONNECT [2001:4860:4843:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:34 CONNECT [2001:4860:4845:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:34 CONNECT [2001:4860:4842:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:34 CONNECT [2001:4860:4844:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:34 CONNECT [2001:4860:4846:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:34 CONNECT [2001:4860:4847:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:34 CONNECT [2001:4860:4841:400::]:443
+  fail [Errno -2] Name or service not known
+18:19:34 CONNECT 172.217.118.4:443
+18:19:43 CONNECT 172.253.115.132:443
+18:19:43 CONNECT 172.253.115.132:443
+18:19:57 CONNECT 172.217.119.4:443
+18:19:57 CONNECT 172.217.119.4:443

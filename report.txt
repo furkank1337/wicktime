@@ -1,0 +1,69 @@
+### install (genuine APK)
+Performing Streamed Install
+Success
+uid=10209
+### PLATFORM-1: start non-exported AlarmActivity from another uid (expect: denied)
+Starting: Intent { cmp=net.fksec.wicktime/.bridge.AlarmActivity }
+
+Exception occurred while executing 'start':
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=net.fksec.wicktime/.bridge.AlarmActivity } from null (pid=2632, uid=2000) not exported from uid 10209
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1170)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1118)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:782)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1312)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1257)
+	at com.android.server.am.ActivityManagerService.startActivityAsUserWithFeature(ActivityManagerService.java:3339)
+	at com.android.server.am.ActivityManagerShellCommand.runStartActivity(ActivityManagerShellCommand.java:800)
+	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:246)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:10471)
+	at android.os.Binder.shellCommand(Binder.java:1230)
+	at android.os.Binder.onTransact(Binder.java:1043)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5675)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2812)
+	at android.os.Binder.execTransactInternal(Binder.java:1505)
+	at android.os.Binder.execTransact(Binder.java:1444)
+### PLATFORM-1: start non-exported AlarmService from another uid (expect: denied)
+Starting service: Intent { act=net.fksec.wicktime.RING cmp=net.fksec.wicktime/.bridge.AlarmService }
+Error: Requires permission not exported from uid 10209
+### PLATFORM-1: explicit broadcast with a forged action to exported BootReceiver (expect: delivered)
+Broadcasting: Intent { act=com.attacker.ANY flg=0x400000 cmp=net.fksec.wicktime/.bridge.BootReceiver }
+Broadcast completed: result=0
+### PLATFORM-1: dumpsys exported components
+Activity Resolver Table:
+        fda233a net.fksec.wicktime/.MainActivity filter c396d48
+        fda233a net.fksec.wicktime/.MainActivity filter f78dbeb
+Receiver Resolver Table:
+        16fa7e1 net.fksec.wicktime/.bridge.BootReceiver filter ab73906
+        d5e4b8d net.fksec.wicktime/androidx.profileinstaller.ProfileInstallReceiver filter e041e90
+      expo.modules.taskManager.TaskBroadcastReceiver.INTENT_ACTION:
+        5de11d net.fksec.wicktime/expo.modules.taskmanager.TaskBroadcastReceiver filter bfddf92
+          Action: "expo.modules.taskManager.TaskBroadcastReceiver.INTENT_ACTION"
+        d5e4b8d net.fksec.wicktime/androidx.profileinstaller.ProfileInstallReceiver filter 8395142
+        16fa7e1 net.fksec.wicktime/.bridge.BootReceiver filter ab73906
+        dec95db net.fksec.wicktime/androidx.work.impl.background.systemalarm.RescheduleReceiver filter 5c6b878
+        16fa7e1 net.fksec.wicktime/.bridge.BootReceiver filter ab73906
+        dec95db net.fksec.wicktime/androidx.work.impl.background.systemalarm.RescheduleReceiver filter 5c6b878
+        d5e4b8d net.fksec.wicktime/androidx.profileinstaller.ProfileInstallReceiver filter 235e553
+        d5e4b8d net.fksec.wicktime/androidx.profileinstaller.ProfileInstallReceiver filter c711389
+        16fa7e1 net.fksec.wicktime/.bridge.BootReceiver filter ab73906
+        5de11d net.fksec.wicktime/expo.modules.taskmanager.TaskBroadcastReceiver filter bfddf92
+          Action: "expo.modules.taskManager.TaskBroadcastReceiver.INTENT_ACTION"
+        dec95db net.fksec.wicktime/androidx.work.impl.background.systemalarm.RescheduleReceiver filter 5c6b878
+        e94b4b7 net.fksec.wicktime/androidx.work.impl.diagnostics.DiagnosticsReceiver filter eae424
+        16fa7e1 net.fksec.wicktime/.bridge.BootReceiver filter ab73906
+        5de11d net.fksec.wicktime/expo.modules.taskmanager.TaskBroadcastReceiver filter bfddf92
+          Action: "expo.modules.taskManager.TaskBroadcastReceiver.INTENT_ACTION"
+        6a14b51 net.fksec.wicktime/androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver filter 945efb6
+Service Resolver Table:
+        50f3f8e net.fksec.wicktime/.bridge.MuteTileService filter 2af83af permission android.permission.BIND_QUICK_SETTINGS_TILE
+        androidx.work.impl.background.systemjob.SystemJobService
+### NETWORK: launch with default settings, observe 60 s (proxy log + per-uid netstats)
+Starting: Intent { cmp=net.fksec.wicktime/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: net.fksec.wicktime/.MainActivity
+TotalTime: 628
+WaitTime: 648
+Complete
