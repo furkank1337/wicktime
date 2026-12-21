@@ -3,6 +3,7 @@ import SwiftUI
 import UserNotifications
 #if canImport(AlarmKit)
 import AlarmKit
+import ActivityKit  // AlarmKit's alert sound type (AlertConfiguration.AlertSound) lives in ActivityKit
 #endif
 
 #if canImport(AlarmKit)
@@ -126,7 +127,7 @@ enum AlarmScheduler {
       )
       let sound: AlertConfiguration.AlertSound
       if let f = SoundStore.fileName(for: item.sound) { sound = .named(f) } else { sound = .default }
-      let config = AlarmManager.AlarmConfiguration.alarm(schedule: .fixed(item.date), attributes: attributes, sound: sound)
+      let config = AlarmManager.AlarmConfiguration<SeansAlarmMetadata>.alarm(schedule: .fixed(item.date), attributes: attributes, sound: sound)
       do {
         _ = try await AlarmManager.shared.schedule(id: uuid(for: item.id), configuration: config)
         return true
