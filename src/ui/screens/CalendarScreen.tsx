@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { coverageEnd, eventName, fmtTime, startOfDay, toZoned, type Impact } from '../../engine';
 import { fmtDuration, useT } from '../../i18n';
 import { useStore } from '../../state/store';
@@ -10,6 +10,7 @@ import { askCalendarSync, fmtDay } from '../calendarSync';
 import { BUNDLED_UNTIL } from '../../state/store';
 import { Appear } from '../motion';
 import { useTheme } from '../theme';
+import { Page } from '../layout';
 
 const CCYS = ['USD', 'EUR', 'GBP', 'JPY'];
 /** Warn this long before the calendar data runs out (offline mode). */
@@ -40,8 +41,8 @@ export function CalendarScreen() {
   const toggle = <V,>(arr: V[], v: V) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-      <Card i={0}>
+    <Page flow="columns">
+      <Card i={0} span="full">
         <H>{T.cal.title}</H>
         <Sub>
           {cal.source === 'remote' ? T.cal.srcRemote + (cal.lastSync ? T.cal.updated(fmtTime('device', cal.lastSync, settings.use24h)) : '') : T.cal.builtIn(fmtDay(BUNDLED_UNTIL, T))}
@@ -67,7 +68,7 @@ export function CalendarScreen() {
       {groups.map(([day, list], gi) => {
         const p = toZoned(z, day + 3_600_000);
         return (
-          <Card key={day} i={gi + 1}>
+          <Card key={day} i={gi + 1} weight={2 + list.length}>
             <H>{T.dateLine(p.d, T.months[p.m - 1], T.days[p.dow])}</H>
             {list.map((e) => {
               const past = e.t <= now;
@@ -89,9 +90,9 @@ export function CalendarScreen() {
           </Card>
         );
       })}
-      <Appear i={Math.min(groups.length + 1, 10)}>
+      <Appear i={Math.min(groups.length + 1, 10)} span="full">
         <Sub style={{ textAlign: 'center', marginTop: 8 }}>{T.cal.approxNote}</Sub>
       </Appear>
-    </ScrollView>
+    </Page>
   );
 }

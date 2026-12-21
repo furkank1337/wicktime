@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import { Bridge, hasNative, isWeb, type SoundInfo } from '../../../modules/session-bridge';
 import { KILLZONES, SESSIONS, fmtTime, type NewsFilter } from '../../engine';
@@ -10,6 +10,7 @@ import { Button, Card, Chip, H, OffsetChips, Sub, TimeStepper, ToggleRow } from 
 import { useTheme } from '../theme';
 import { Icon } from '../Icon';
 import { showDialog } from '../dialog';
+import { Page } from '../layout';
 
 export function AlarmsScreen() {
   const T = useT();
@@ -74,7 +75,7 @@ export function AlarmsScreen() {
   const muted = s.mutedUntil > now;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+    <Page>
       <Card i={0}>
         <ToggleRow label={A.master} hint={A.masterHint} value={s.alarms.enabled} onChange={(v) => set((a) => ({ ...a, enabled: v }))} />
         {muted ? <Button kind="ghost" label={A.unmute(fmtTime('device', s.mutedUntil, s.use24h))} onPress={unmute} /> : <Button kind="ghost" icon="bellOff" label={A.mute} onPress={muteToday} />}
@@ -200,7 +201,7 @@ export function AlarmsScreen() {
         <ToggleRow label={A.conflict} hint={A.conflictHint} value={s.conflictWarn} onChange={(v) => updateSettings((x) => ({ ...x, conflictWarn: v }))} />
         {!isWeb && <ToggleRow label={caps?.platform === 'android' ? A.liveAndroid : A.liveIos} hint={A.liveHint} value={s.liveActivity} onChange={(v) => updateSettings((x) => ({ ...x, liveActivity: v }))} />}
       </Card>
-    </ScrollView>
+    </Page>
   );
 }
 

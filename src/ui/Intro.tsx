@@ -4,6 +4,9 @@ import { SESSIONS } from '../engine';
 import { EASE_IN_OUT, EASE_OUT, isReduceMotion } from './motion';
 import { useTheme } from './theme';
 
+/** react-native-web keeps an image's intrinsic size unless width/height are given. */
+const FILL = { width: '100%', height: '100%' } as const;
+
 /** Total length; App starts content entrances slightly before the end so the hand-off overlaps. */
 export const INTRO_MS = 1650;
 export const INTRO_CONTENT_DELAY = 1150;
@@ -23,6 +26,7 @@ const BARS = [
 export function Intro({ onDone }: { onDone: () => void }) {
   const t = useTheme();
   const { width: W, height: H } = Dimensions.get('window');
+  const landscape = W > H;
   const rise = useRef(new Animated.Value(0)).current;
   const bars = useRef(BARS.map(() => new Animated.Value(0))).current;
   const line = useRef(new Animated.Value(0)).current;
@@ -55,7 +59,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
   return (
     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: fadeAll, zIndex: 50 }]}>
       <View style={[StyleSheet.absoluteFill, { backgroundColor: t.bg }]} />
-      <Image source={t.mesh} style={StyleSheet.absoluteFill} resizeMode="cover" />
+      <Image source={landscape ? t.meshWide : t.mesh} style={[StyleSheet.absoluteFill, FILL]} resizeMode="cover" />
 
       <Animated.View
         style={{

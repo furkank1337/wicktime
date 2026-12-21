@@ -109,6 +109,8 @@ Builds made before v1.4.0 (Seans / Sessora / early Wicktime test APKs) were sign
 
 `wicktime.today` runs the same code as the phone apps (react-native-web), so sessions, killzones, the calendar, the week view, alarms, themes and both languages behave the same.
 
+- **Desktop layout:** on windows 960 px and wider the tabs move to a bar at the top and the cards fill the screen in two or three columns (`src/ui/layout.tsx`); narrower windows and phones keep the bottom tab bar. Theme backgrounds have landscape versions for wide windows.
+- **Get the app** (top right) opens a download screen with the Android button, a QR code, install steps and how to check the APK signature. [wicktime.today/download](https://wicktime.today/download/) is a short link that goes straight to the latest GitHub release.
 - Settings are saved in the browser (`localStorage`). No cookies, no analytics, nothing loaded from other sites; a Content-Security-Policy allows the site's own files plus the optional calendar download only.
 - **Alarms ring while Wicktime is open in a tab or installed as an app:** full-screen alarm with sound, and a system notification if you allow notifications. A static site has no push server, so nothing can ring while the browser is fully closed; use the Android app for that.
 - Built-in sounds only (custom sounds, widgets, Live Activities and the Mute today tile are native-only).
@@ -350,6 +352,8 @@ v1.4.0'dan önceki derlemeler (Seans / Sessora / ilk Wicktime test APK'ları) fa
 
 `wicktime.today` telefon uygulamalarıyla aynı kodu çalıştırır (react-native-web); seanslar, killzone'lar, takvim, hafta görünümü, alarmlar, temalar ve iki dil aynı şekilde çalışır.
 
+- **Masaüstü düzeni:** 960 px ve daha geniş pencerelerde sekmeler üstte bir çubuğa taşınır, kartlar ekranı iki ya da üç sütunla doldurur (`src/ui/layout.tsx`); dar pencere ve telefonda alttaki sekme çubuğu kalır. Tema arka planlarının geniş ekran için yatay sürümleri var.
+- Sağ üstteki **Uygulamayı indir** indirme ekranını açar: Android düğmesi, QR kod, kurulum adımları ve APK imzasının nasıl doğrulanacağı. [wicktime.today/download](https://wicktime.today/download/) doğrudan son GitHub sürümüne giden kısa bağlantıdır.
 - Ayarlar tarayıcıda saklanır (`localStorage`). Çerez yok, analiz yok, başka sitelerden bir şey yüklenmez; Content-Security-Policy yalnızca sitenin kendi dosyalarına ve isteğe bağlı takvim indirmesine izin verir.
 - **Alarmlar, Wicktime bir sekmede açıkken ya da uygulama olarak yüklüyken çalar:** sesli tam ekran alarm ve izin verirsen sistem bildirimi. Statik bir sitede bildirim gönderen sunucu olmadığı için tarayıcı tamamen kapalıyken alarm çalamaz; bunun için Android uygulamasını kullan.
 - Yalnızca hazır sesler var (özel ses, widget, Live Activity ve "Bugünü sustur" kutucuğu sadece telefon uygulamalarında).

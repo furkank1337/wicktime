@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Soft mesh-gradient backgrounds per theme (glass look without a blur/gradient library).
-   assets/bg/<theme>.jpg  540x1170, heavily blurred → tiny files, stretched full-screen.
+   assets/bg/<theme>.jpg       540x1170 portrait (phones)
+   assets/bg/<theme>-wide.jpg  1600x900 landscape (desktop browsers, tablets) – same blobs, laid out for the wider frame
+   Heavily blurred → small files, stretched full-screen.
 Run: python3 scripts/gen_backgrounds.py"""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
@@ -18,16 +20,17 @@ THEMES = {
 }
 
 
-def render(base, blobs):
-    img = Image.new("RGB", (W, H), base)
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+def render(base, blobs, w=W, h=H, grow=1.0):
+    img = Image.new("RGB", (w, h), base)
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
+    k = min(w, h) / min(W, H)  # sizes follow the short side, so blobs keep their look on a wide frame
     for x, y, r, col in blobs:
-        cx, cy, rr = x * W, y * H, r * W
+        cx, cy, rr = x * w, y * h, r * min(w, h) * grow
         d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=col)
-    layer = layer.filter(ImageFilter.GaussianBlur(110))
+    layer = layer.filter(ImageFilter.GaussianBlur(110 * k))
     img.paste(layer, (0, 0), layer)
-    return img.filter(ImageFilter.GaussianBlur(6))
+    return img.filter(ImageFilter.GaussianBlur(6 * k))
 
 
 def main():
@@ -35,7 +38,9 @@ def main():
     for name, (base, blobs) in THEMES.items():
         p = OUT / f"{name}.jpg"
         render(base, blobs).save(p, quality=82, optimize=False, progressive=True)
-        print(name, p.stat().st_size // 1024, "KB")
+        pw = OUT / f"{name}-wide.jpg"
+        render(base, blobs, 1600, 900, grow=0.8).save(pw, quality=82, optimize=False, progressive=True)
+        print(name, p.stat().st_size // 1024, "KB,", pw.name, pw.stat().st_size // 1024, "KB")
 
 
 if __name__ == "__main__":

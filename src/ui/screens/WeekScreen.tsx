@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { KILLZONES, SESSIONS, dstNotices, eventName, findConflicts, fmtTime, holidayName, holidaysBetween, nextDayStart, toZoned, weekStart, windowInstances } from '../../engine';
 import { useT } from '../../i18n';
 import { useStore } from '../../state/store';
@@ -7,6 +7,7 @@ import { Card, Dot, H, Sub, useNow } from '../components';
 import { useCountUp } from '../motion';
 import { Icon, MarketTag } from '../Icon';
 import { useTheme } from '../theme';
+import { Page } from '../layout';
 
 const DAY = 86_400_000;
 
@@ -52,8 +53,8 @@ export function WeekScreen() {
   let i = 1;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-      <Card i={0}>
+    <Page>
+      <Card i={0} span="full">
         <H
           right={
             <View style={{ flexDirection: 'row', gap: 16 }}>
@@ -127,6 +128,6 @@ export function WeekScreen() {
           </Card>
         );
       })}
-    </ScrollView>
+    </Page>
   );
 }

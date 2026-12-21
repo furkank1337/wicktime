@@ -23,7 +23,7 @@ export const isReduceMotion = () => reduceMotion;
 /** Base delay for Appear (lets the intro finish before content rises). Changing `epoch` replays entrances. */
 export const MotionContext = createContext<{ baseDelay: number; epoch: number }>({ baseDelay: 0, epoch: 0 });
 
-export function Appear({ i = 0, children, style, distance = 18 }: { i?: number; children: React.ReactNode; style?: StyleProp<ViewStyle>; distance?: number }) {
+export function Appear({ i = 0, children, style, distance = 18 }: { i?: number; children: React.ReactNode; style?: StyleProp<ViewStyle>; distance?: number; span?: 'full' }) {
   const { baseDelay, epoch } = useContext(MotionContext);
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {

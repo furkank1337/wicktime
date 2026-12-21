@@ -45,7 +45,8 @@ export function useBaseStyles() {
 }
 
 /** Frosted glass card. Pass `i` to make it rise in with the screen's stagger. */
-export function Card({ children, style, i }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; i?: number }) {
+/** `span="full"`: takes a whole row in the desktop layout; `weight`: relative height for column balancing (see Page). */
+export function Card({ children, style, i }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; i?: number; span?: 'full'; weight?: number }) {
   const s = useBaseStyles();
   const body = <View style={[s.card, style]}>{children}</View>;
   return i === undefined ? body : <Appear i={i}>{body}</Appear>;

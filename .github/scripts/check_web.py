@@ -30,7 +30,7 @@ class Refs(HTMLParser):
                 self.refs.append((tag, attr, a[attr]))
 
 
-required = ["index.html", "404.html", "manifest.webmanifest", "sw.js", "privacy/index.html", "tr/gizlilik/index.html", "robots.txt", "sitemap.xml", "og.jpg"]
+required = ["index.html", "404.html", "download/index.html", "manifest.webmanifest", "sw.js", "privacy/index.html", "tr/gizlilik/index.html", "robots.txt", "sitemap.xml", "og.jpg"]
 for f in required:
     if not (root / f).is_file():
         err(f"missing {f}")

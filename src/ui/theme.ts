@@ -8,6 +8,8 @@ export type Theme = {
   dark: boolean;
   bg: string;
   mesh: ImageSourcePropType;
+  /** Landscape version of the mesh for wide windows (desktop browser, tablets turned sideways). */
+  meshWide: ImageSourcePropType;
   card: string; // translucent "glass" over the mesh
   cardHi: string;
   border: string;
@@ -38,6 +40,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     dark: true,
     bg: '#0E0E0E',
     mesh: require('../../assets/bg/ict.jpg'),
+    meshWide: require('../../assets/bg/ict-wide.jpg'),
     card: 'rgba(24,24,24,0.78)',
     cardHi: 'rgba(40,40,40,0.9)',
     border: 'rgba(255,255,255,0.08)',
@@ -60,6 +63,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     dark: true,
     bg: '#000000',
     mesh: require('../../assets/bg/black.jpg'),
+    meshWide: require('../../assets/bg/black-wide.jpg'),
     card: 'rgba(16,16,16,0.85)',
     cardHi: 'rgba(32,32,32,0.95)',
     border: 'rgba(255,255,255,0.10)',
@@ -81,6 +85,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     dark: true,
     bg: '#0B1220',
     mesh: require('../../assets/bg/dark.jpg'),
+    meshWide: require('../../assets/bg/dark-wide.jpg'),
     card: 'rgba(18,26,43,0.72)',
     cardHi: 'rgba(30,41,66,0.9)',
     border: 'rgba(255,255,255,0.08)',
@@ -102,6 +107,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     dark: true,
     bg: '#120709',
     mesh: require('../../assets/bg/red.jpg'),
+    meshWide: require('../../assets/bg/red-wide.jpg'),
     card: 'rgba(32,12,16,0.74)',
     cardHi: 'rgba(52,20,28,0.9)',
     border: 'rgba(255,200,210,0.10)',
@@ -124,6 +130,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     dark: false,
     bg: '#F5F7FB',
     mesh: require('../../assets/bg/light.jpg'),
+    meshWide: require('../../assets/bg/light-wide.jpg'),
     card: 'rgba(255,255,255,0.78)',
     cardHi: 'rgba(241,245,249,0.95)',
     border: 'rgba(15,23,42,0.08)',

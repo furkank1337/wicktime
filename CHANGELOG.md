@@ -5,12 +5,16 @@
 **English**
 - Web app at wicktime.today, built from the same code: settings saved in the browser, alarms with sound, full-screen alarm and system notifications while the tab or installed app is open, offline start, installable from the browser. Deployed to GitHub Pages by `.github/workflows/web.yml`.
 - Privacy policy pages in English and Turkish at wicktime.today/privacy and /tr/gizlilik, linked from Settings → About.
+- Desktop layout: on wide windows the tabs sit in a top bar and the cards fill the screen in two or three columns; theme backgrounds have landscape versions so they no longer stop half-way across the window.
+- Get the app: a download screen (Android button, QR code, install steps, signature check) and the short link wicktime.today/download, which goes to the latest release.
 - Dialogs (calendar-update consent, test alarm, sound deletion) now also work in the browser.
 - Fixed: About showed v1.4.0 in the v1.5.0 build; a test now keeps the version in step with app.json.
 
 **Türkçe**
 - wicktime.today web uygulaması, aynı koddan: ayarlar tarayıcıda saklanır; sekme ya da yüklü uygulama açıkken sesli, tam ekran alarm ve sistem bildirimi; çevrimdışı açılış; tarayıcıdan yüklenebilir. `.github/workflows/web.yml` ile GitHub Pages'e yayınlanır.
 - İngilizce ve Türkçe gizlilik politikası sayfaları: wicktime.today/privacy ve /tr/gizlilik; Ayarlar → Hakkında'dan açılır.
+- Masaüstü düzeni: geniş pencerede sekmeler üst çubukta, kartlar ekranı iki ya da üç sütunla dolduruyor; tema arka planlarının yatay sürümleri var, artık pencerenin yarısında kesilmiyor.
+- Uygulamayı indir: indirme ekranı (Android düğmesi, QR kod, kurulum adımları, imza doğrulama) ve son sürüme giden kısa bağlantı wicktime.today/download.
 - Onay pencereleri (takvim güncelleme izni, test alarmı, ses silme) artık tarayıcıda da çalışıyor.
 - Düzeltildi: v1.5.0 derlemesinde Hakkında bölümü v1.4.0 gösteriyordu; artık bir test sürümü app.json ile eşit tutuyor.
 

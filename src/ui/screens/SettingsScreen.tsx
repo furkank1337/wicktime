@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, Linking, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Linking, Platform, Pressable, Text, View } from 'react-native';
 import { APP_NAME, APP_VERSION, CONTACT_EMAIL, PUBLISHER, RELEASES_URL } from '../../config';
 import { KILLZONES, SESSIONS, fmtTime, type Lang, type ZoneId } from '../../engine';
 import { useT } from '../../i18n';
@@ -7,6 +7,7 @@ import { BUNDLED_UNTIL, updateSettings, useStore } from '../../state/store';
 import { askCalendarSync, disableCalendarSync, fmtDay } from '../calendarSync';
 import { Card, Chip, H, Sub, ToggleRow } from '../components';
 import { THEMES, THEME_ORDER, useTheme } from '../theme';
+import { Page } from '../layout';
 
 const LANGS: { id: Lang; label: string }[] = [
   { id: 'en', label: 'English' },
@@ -54,7 +55,7 @@ export function SettingsScreen() {
   ];
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+    <Page>
       <Card i={0}>
         <H>{S.language}</H>
         <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -135,6 +136,6 @@ export function SettingsScreen() {
           </Pressable>
         )}
       </Card>
-    </ScrollView>
+    </Page>
   );
 }

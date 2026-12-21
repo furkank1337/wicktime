@@ -13,3 +13,6 @@ export const APP_VERSION = '1.5.0'; // must equal app.json "version" (checked by
 export const PUBLISHER = 'Trader Post';
 export const CONTACT_EMAIL = 'turkishtraders1337@gmail.com';
 export const RELEASES_URL = 'https://github.com/furkank1337/wicktime/releases/latest';
+export const DOWNLOAD_SHORT = 'wicktime.today/download';
+/** SHA-256 of the Trader Post upload certificate that signs every release APK. */
+export const SIGNER_SHA256 = 'aa4a2ff8257aa631d23b782a3929287f669db0f5c0f8d930bd9c7b1501c2005e';

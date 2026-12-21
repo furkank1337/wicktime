@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import {
   KILLZONES,
   SESSIONS,
@@ -32,6 +32,7 @@ import { Appear, GrowX } from '../motion';
 import { MarketTag } from '../Icon';
 import { SessionBar } from '../SessionBar';
 import { useStyles, useTheme, type Theme } from '../theme';
+import { Page } from '../layout';
 
 const DAY = 86_400_000;
 const zoneShort = (z: ZoneId, t: Strings) => (z === 'device' ? t.zone.device : z === 'America/New_York' ? t.zone.ny : t.zone.utc);
@@ -112,8 +113,8 @@ export function TodayScreen() {
   let i = 1; // stagger index for cards in render order
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-      <Appear i={0} style={st.header}>
+    <Page>
+      <Appear i={0} style={st.header} span="full">
         <Text style={st.date}>{T.dateLine(zp.d, T.months[zp.m - 1], T.days[zp.dow])}</Text>
         <Text style={st.clock}>{clock}</Text>
         <Sub>
@@ -178,7 +179,7 @@ export function TodayScreen() {
         </Card>
       )}
 
-      <Card i={i++}>
+      <Card i={i++} span="full">
         <H
           right={
             <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
@@ -260,7 +261,7 @@ export function TodayScreen() {
           ))}
         </Card>
       )}
-    </ScrollView>
+    </Page>
   );
 }
 

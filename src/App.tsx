@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, AppState, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, AppState, Image, Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -13,14 +13,22 @@ import { CalendarScreen } from './ui/screens/CalendarScreen';
 import { WeekScreen } from './ui/screens/WeekScreen';
 import { AlarmsScreen } from './ui/screens/AlarmsScreen';
 import { SettingsScreen } from './ui/screens/SettingsScreen';
+import { DownloadScreen } from './ui/screens/DownloadScreen';
+import { useLayout } from './ui/layout';
+import { Logo } from './ui/Logo';
 import { Intro, INTRO_CONTENT_DELAY } from './ui/Intro';
 import { EASE_OUT, MotionContext, Skeleton, isReduceMotion } from './ui/motion';
 import { THEMES, useTheme, type Theme } from './ui/theme';
 import { DialogHost } from './ui/dialog';
 import { WebAlarm } from './ui/WebAlarm';
 
-type Tab = 'today' | 'calendar' | 'week' | 'alarms' | 'settings';
-const TABS: Tab[] = ['today', 'calendar', 'week', 'alarms', 'settings'];
+/** react-native-web keeps an image's intrinsic size unless width/height are given. */
+const FILL = { width: '100%', height: '100%' } as const;
+
+type Tab = 'today' | 'calendar' | 'week' | 'alarms' | 'settings' | 'download';
+/** Bottom tab bar / top navigation. "download" (web) sits apart on the right of the desktop bar. */
+const TABS: Exclude<Tab, 'download'>[] = ['today', 'calendar', 'week', 'alarms', 'settings'];
+const ORDER: Tab[] = [...TABS, 'download'];
 const IND_W = 28;
 
 async function handleUrl(url: string | null) {
@@ -81,6 +89,8 @@ function useBoot() {
 
 /** Gradient-mesh background; on a theme change the previous mesh dissolves over the new one. */
 function Backdrop({ t }: { t: Theme }) {
+  const { width, height } = useWindowDimensions();
+  const landscape = width > height;
   const [prev, setPrev] = useState<Theme | null>(null);
   const last = useRef(t);
   const fade = useRef(new Animated.Value(0)).current;
@@ -101,11 +111,11 @@ function Backdrop({ t }: { t: Theme }) {
   return (
     <>
       <View style={[StyleSheet.absoluteFill, { backgroundColor: t.bg }]} />
-      <Image source={t.mesh} style={StyleSheet.absoluteFill} resizeMode="cover" />
+      <Image source={landscape ? t.meshWide : t.mesh} style={[StyleSheet.absoluteFill, FILL]} resizeMode="cover" />
       {prev && (
         <Animated.View style={[StyleSheet.absoluteFill, { opacity: fade }]} pointerEvents="none">
           <View style={[StyleSheet.absoluteFill, { backgroundColor: prev.bg }]} />
-          <Image source={prev.mesh} style={StyleSheet.absoluteFill} resizeMode="cover" />
+          <Image source={landscape ? prev.meshWide : prev.mesh} style={[StyleSheet.absoluteFill, FILL]} resizeMode="cover" />
         </Animated.View>
       )}
     </>
@@ -122,6 +132,8 @@ function Screen({ tab }: { tab: Tab }) {
       return <WeekScreen />;
     case 'alarms':
       return <AlarmsScreen />;
+    case 'download':
+      return <DownloadScreen />;
     default:
       return <SettingsScreen />;
   }
@@ -145,7 +157,8 @@ function Shell() {
   const dir = useRef(1);
   const [barW, setBarW] = useState(0);
   const ind = useRef(new Animated.Value(0)).current;
-  const idx = TABS.indexOf(tab);
+  const idx = Math.max(0, TABS.indexOf(tab as (typeof TABS)[number]));
+  const { wide } = useLayout();
 
   useEffect(() => {
     if (barW <= 0) return;
@@ -166,7 +179,7 @@ function Shell() {
 
   const go = (next: Tab) => {
     if (next === tab) return;
-    dir.current = TABS.indexOf(next) > idx ? 1 : -1;
+    dir.current = ORDER.indexOf(next) > ORDER.indexOf(tab) ? 1 : -1;
     setTab(next);
     if (isReduceMotion()) return;
     setMotion((m) => ({ baseDelay: 140, epoch: m.epoch + 1 }));
@@ -179,7 +192,8 @@ function Shell() {
     <View style={[st.root, { paddingTop: insets.top }]}>
       <Backdrop t={t} />
       <StatusBar style={t.statusBar} />
-      <View style={st.column}>
+      {wide && <TopNav tab={tab} go={go} />}
+      <View style={[st.column, wide && st.columnWide]}>
         <MotionContext.Provider value={motion}>
           <Animated.View
             style={{
@@ -192,23 +206,69 @@ function Shell() {
           </Animated.View>
           <Skeleton trigger={skeleton} />
         </MotionContext.Provider>
-        <View style={[st.tabs, { paddingBottom: Math.max(insets.bottom, 8), backgroundColor: t.tabBar, borderTopColor: t.border }]}>
-          <View style={st.tabRow} onLayout={(e) => setBarW(e.nativeEvent.layout.width)}>
-            {barW > 0 && <Animated.View style={[st.ind, { backgroundColor: t.accent, transform: [{ translateX: ind }] }]} />}
-            {TABS.map((id) => (
-              <Pressable key={id} onPress={() => go(id)} style={st.tab} hitSlop={4} accessibilityRole="tab" accessibilityState={{ selected: tab === id }}>
-                <Text style={[st.label, { color: tab === id ? t.text : t.sub }]} numberOfLines={1}>
-                  {T.tabs[id]}
-                </Text>
-              </Pressable>
-            ))}
+        {!wide && (
+          <View style={[st.tabs, { paddingBottom: Math.max(insets.bottom, 8), backgroundColor: t.tabBar, borderTopColor: t.border }]}>
+            <View style={st.tabRow} onLayout={(e) => setBarW(e.nativeEvent.layout.width)}>
+              {barW > 0 && <Animated.View style={[st.ind, { backgroundColor: t.accent, transform: [{ translateX: ind }] }]} />}
+              {TABS.map((id) => (
+                <Pressable key={id} onPress={() => go(id)} style={st.tab} hitSlop={4} accessibilityRole="tab" accessibilityState={{ selected: tab === id }}>
+                  <Text style={[st.label, { color: tab === id ? t.text : t.sub }]} numberOfLines={1}>
+                    {T.tabs[id]}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
           </View>
-        </View>
+        )}
       </View>
       {isWeb && <WebAlarm />}
       {intro && <Intro onDone={() => setIntro(false)} />}
       <DialogHost />
     </View>
+  );
+}
+
+function TopNav({ tab, go }: { tab: Tab; go: (t: Tab) => void }) {
+  const t = useTheme();
+  const T = useT();
+  return (
+    <View style={[st.top, { backgroundColor: t.tabBar, borderBottomColor: t.border }]}>
+      <View style={st.topInner}>
+        <Pressable onPress={() => go('today')} style={st.brand} accessibilityRole="link" accessibilityLabel="Wicktime">
+          <Logo size={26} now={t.now} />
+          <Text style={[st.brandText, { color: t.text }]}>WICKTIME</Text>
+        </Pressable>
+        <View style={st.topTabs} accessibilityRole="tablist">
+          {TABS.map((id) => (
+            <NavButton key={id} label={T.tabs[id]} active={tab === id} onPress={() => go(id)} />
+          ))}
+        </View>
+        <NavButton label={T.download.nav} active={tab === 'download'} onPress={() => go('download')} outline />
+      </View>
+    </View>
+  );
+}
+
+function NavButton({ label, active, onPress, outline }: { label: string; active: boolean; onPress: () => void; outline?: boolean }) {
+  const t = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: active }}
+      style={(state) => {
+        // react-native-web also reports hover and keyboard focus
+        const { pressed, hovered, focused } = state as { pressed: boolean; hovered?: boolean; focused?: boolean };
+        return [
+          st.navBtn,
+          { borderColor: active ? t.accent : outline ? t.accent : 'transparent', backgroundColor: active ? t.accent : hovered ? t.cardHi : 'transparent' },
+          focused && !active && { borderColor: t.text },
+          pressed && { opacity: 0.85 },
+        ];
+      }}
+    >
+      <Text style={[st.navText, { color: active ? t.onAccent : outline ? t.accent : t.text }]}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -224,6 +284,14 @@ const st = StyleSheet.create({
   root: { flex: 1, backgroundColor: THEMES.dark.bg },
   // Phone-first layout; in a desktop browser it stays a readable column over the full-width backdrop.
   column: { flex: 1, width: '100%', maxWidth: isWeb ? 560 : undefined, alignSelf: 'center' },
+  columnWide: { maxWidth: '100%' },
+  top: { borderBottomWidth: StyleSheet.hairlineWidth, paddingHorizontal: 28 },
+  topInner: { width: '100%', maxWidth: 1440, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', height: 64, gap: 24 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  brandText: { fontSize: 17, fontWeight: '800', letterSpacing: 3 },
+  topTabs: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  navBtn: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 999, borderWidth: 1.5 },
+  navText: { fontSize: 14, fontWeight: '700' },
   tabs: { borderTopWidth: StyleSheet.hairlineWidth },
   tabRow: { flexDirection: 'row', paddingTop: 12 },
   tab: { flex: 1, alignItems: 'center' },
