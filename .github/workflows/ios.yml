@@ -1,0 +1,86 @@
+name: ios
+
+# Compiles the iOS app (app + widget extension) for the Simulator on a GitHub-hosted Mac with Xcode 26.
+# No Apple account and no signing needed: this is the compile check. Errors are reported as annotations
+# and in the job summary; the full xcodebuild log is kept as an artifact for 14 days.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'pipeline/**', 'scripts/**', 'public/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          pod --version
+
+      - name: Generate the native project (expo prebuild)
+        run: npx expo prebuild --platform ios --clean --no-install
+
+      - name: Pods
+        working-directory: ios
+        run: pod install
+
+      - name: Build for the iOS Simulator (Release, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace ios/Wicktime.xcworkspace \
+            -scheme Wicktime \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO \
+            build 2>&1 | tee xcodebuild.log | grep -E '(error|warning): |\*\* BUILD' | grep -v '/Pods/' | head -400
+
+      - name: Report errors
+        if: always()
+        run: |
+          [ -f xcodebuild.log ] || exit 0
+          # Compiler errors as annotations (file:line:col: error: message), paths relative to the repo.
+          grep -E '^/[^:]+:[0-9]+:[0-9]+: (fatal )?error: ' xcodebuild.log | sort -u | head -45 | while IFS= read -r l; do
+            f=${l%%:*}; r=${l#*:}; ln=${r%%:*}; msg=${l#*error: }
+            f=${f#"$GITHUB_WORKSPACE/"}
+            echo "::error file=$f,line=$ln::$msg"
+          done
+          # Other errors (linker, script phases, bundling): first lines only.
+          grep -E '(^error: |: error: |^ld: |❌|Command .* failed)' xcodebuild.log | grep -vE '^/[^:]+:[0-9]+:[0-9]+: ' | sort -u | head -15 | while IFS= read -r l; do
+            echo "::error title=build::${l:0:900}"
+          done
+          {
+            echo '### iOS simulator build'
+            echo '```'
+            grep -E 'error: |^ld: |\*\* BUILD' xcodebuild.log | sort -u | head -80
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: xcodebuild-log
+          path: xcodebuild.log
+          retention-days: 14
+          if-no-files-found: ignore
