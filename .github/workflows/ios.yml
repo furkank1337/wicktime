@@ -44,7 +44,7 @@ jobs:
 
       - name: Build for the iOS Simulator (Release, unsigned)
         run: |
-          set -o pipefail
+          status=0
           xcodebuild \
             -workspace ios/Wicktime.xcworkspace \
             -scheme Wicktime \
@@ -53,7 +53,9 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO \
-            build 2>&1 | tee xcodebuild.log | grep -E '(error|warning): |\*\* BUILD' | grep -v '/Pods/' | head -400
+            build > xcodebuild.log 2>&1 || status=$?
+          grep -E 'error: |^ld: |\*\* BUILD' xcodebuild.log | grep -v '/Pods/' | tail -150 || true
+          exit $status
 
       - name: Report errors
         if: always()
